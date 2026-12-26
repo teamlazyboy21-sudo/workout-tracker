@@ -10,66 +10,64 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Hunter Log — Daily Quest</title>
 <style>
-:root{color-scheme:dark;--bg:#000000;--panel:#090909;--panel2:#111111;--line:#292929;--txt:#ffffff;--muted:#a3a3a3;--cyan:#d7d7d7;--blue:#8e8e8e;--violet:#bdbdbd;--gold:#ffffff;--green:#d9d9d9;--red:#ff7189}
-*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:#000;color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+:root{color-scheme:dark;--bg:#000000;--panel:#090909;--panel2:#111111;--line:#292929;--txt:#ffffff;--muted:#a3a3a3;--cyan:#e5e5e5;--blue:#a0a0a0;--violet:#c8c8c8;--gold:#ffffff;--green:#d9d9d9;--red:#ff7189}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:#000000;color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 header{max-width:760px;margin:auto;padding:20px 18px 10px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:2.6px;color:#b4c5dc;font-weight:900}.brand b{color:var(--cyan)}main{max-width:760px;margin:auto;padding:8px 16px calc(105px + env(safe-area-inset-bottom))}
 .hero{padding:18px 2px 18px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:31px;line-height:1.12;margin:9px 0}.sub{color:var(--muted);margin:0;line-height:1.5}
 .panel{background:linear-gradient(145deg,#101010,#050505);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff0b;position:relative;overflow:hidden}
-.player{border-color:#3a6388;background:linear-gradient(135deg,#171717,#080808 60%,#111111)}.player:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #d7d7d730;border-radius:50%;right:-65px;top:-75px;box-shadow:0 0 0 18px #d7d7d708,0 0 0 38px #d7d7d706;pointer-events:none}
-.player-top{display:flex;align-items:center;gap:13px}.avatar{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#224c72,#171e3c);border:1px solid #5ccfff80;color:var(--cyan);font-size:27px;box-shadow:0 0 22px #d7d7d720}.player-name{font-weight:900;font-size:18px}.rank{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.6px;margin-top:4px}.level{margin-left:auto;text-align:right}.level strong{font-size:27px;color:var(--cyan);display:block}.level span{font-size:10px;color:var(--muted);letter-spacing:1px}
-.xp-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:17px}.bar{height:9px;border-radius:20px;background:#25344b;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 12px #d7d7d780;border-radius:20px;transition:width .25s}
-.statsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#111111}.stat strong{font-size:25px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.player{border-color:#3a6388;background:linear-gradient(135deg,#151515,#080808 60%,#101010)}.player:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #54d9ff30;border-radius:50%;right:-65px;top:-75px;box-shadow:0 0 0 18px #54d9ff08,0 0 0 38px #54d9ff06;pointer-events:none}
+.player-top{display:flex;align-items:center;gap:13px}.avatar{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#224c72,#171e3c);border:1px solid #5ccfff80;color:var(--cyan);font-size:27px;box-shadow:0 0 22px #54d9ff20}.player-name{font-weight:900;font-size:18px}.rank{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.6px;margin-top:4px}.level{margin-left:auto;text-align:right}.level strong{font-size:27px;color:var(--cyan);display:block}.level span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.xp-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:17px}.bar{height:9px;border-radius:20px;background:#25344b;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 12px #54d9ff80;border-radius:20px;transition:width .25s}
+.statsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#101010}.stat strong{font-size:25px;display:block}.stat span{font-size:11px;color:var(--muted)}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.tag{font-size:10px;letter-spacing:1px;color:var(--cyan);font-weight:900}
 .btn{border:1px solid #6be4ff55;border-radius:11px;padding:10px 13px;background:linear-gradient(135deg,#214b6c,#18324c);color:#eafaff;font-weight:800;cursor:pointer}.btn.secondary{background:#172237;border-color:var(--line);color:var(--txt)}.btn.danger{border-color:#713849;background:#301c2b;color:#ffb1c0}.btn.small{padding:8px 10px;font-size:12px}
-.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:14px}.progress{height:11px;background:#27354a;border-radius:20px;overflow:hidden;margin:8px 0 3px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:20px;box-shadow:0 0 14px #d7d7d760}
-.exercise{background:linear-gradient(140deg,#121e31,#0e1625);border:1px solid #2b3c58;border-radius:15px;padding:14px;margin-bottom:10px}.ex-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.ex-title{font-weight:850;font-size:16px}.pill{font-size:10px;color:var(--cyan);background:#173449;padding:5px 8px;border:1px solid #315c75;border-radius:20px;white-space:nowrap}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:14px}.progress{height:11px;background:#27354a;border-radius:20px;overflow:hidden;margin:8px 0 3px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:20px;box-shadow:0 0 14px #54d9ff60}
+.exercise{background:linear-gradient(140deg,#141414,#090909);border:1px solid #2b3c58;border-radius:15px;padding:14px;margin-bottom:10px}.ex-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.ex-title{font-weight:850;font-size:16px}.pill{font-size:10px;color:var(--cyan);background:#173449;padding:5px 8px;border:1px solid #315c75;border-radius:20px;white-space:nowrap}
 .setrow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid #26354b;margin-top:8px}.setrow label{display:flex;align-items:center;gap:10px}.setrow input[type=checkbox]{width:21px;height:21px;accent-color:var(--cyan)}.setrow.done .setname{text-decoration:line-through;color:#71849d}
 .questhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}.questicon{color:var(--gold);font-size:18px}.muted{color:var(--muted);font-size:12px}.empty{text-align:center;color:var(--muted);padding:28px 12px;line-height:1.5}
 nav{position:fixed;bottom:0;left:0;right:0;background:#050505f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 nav button{flex:1;max-width:180px;background:none;border:0;color:var(--muted);font-size:11px;padding:7px 2px;cursor:pointer}nav button.active{color:var(--cyan)}nav b{display:block;font-size:19px;margin-bottom:3px}
 .page{display:none}.page.active{display:block}
-input,select{background:#050505;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;font:inherit;margin:5px 0 12px}label.field{display:block;color:var(--muted);font-size:12px;margin-top:8px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exercise-config{padding:13px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:#111b2c}.dayitem{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.note{background:#14263a;border:1px solid #2d5771;padding:12px;border-radius:11px;color:#c7e9f8;font-size:12px;line-height:1.5}
-canvas{width:100%;height:180px;background:#0b1422;border-radius:12px}dialog{background:#111111;color:var(--txt);border:1px solid #3b5b7a;border-radius:18px;width:min(92vw,480px);padding:20px}dialog::backdrop{background:#000b}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
+input,select{background:#080808;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;font:inherit;margin:5px 0 12px}label.field{display:block;color:var(--muted);font-size:12px;margin-top:8px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exercise-config{padding:13px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:#101010}.dayitem{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.note{background:#111111;border:1px solid #333333;padding:12px;border-radius:11px;color:#c7e9f8;font-size:12px;line-height:1.5}
+canvas{width:100%;height:180px;background:#080808;border-radius:12px}dialog{background:#101010;color:var(--txt);border:1px solid #3b5b7a;border-radius:18px;width:min(92vw,480px);padding:20px}dialog::backdrop{background:#000b}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
 .toast{position:fixed;z-index:20;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));max-width:520px;margin:auto;padding:14px 16px;border:1px solid #5bdcff80;border-radius:14px;background:linear-gradient(120deg,#142c42,#191831);box-shadow:0 10px 35px #0009;display:none}.toast.show{display:block;animation:pop .25s ease-out}.toast strong{display:block;color:var(--cyan);margin-bottom:4px}.toast span{font-size:12px;color:#d4e5f7}@keyframes pop{from{transform:translateY(-12px);opacity:0}to{transform:translateY(0);opacity:1}}
 @media(min-width:600px){main{padding-left:22px;padding-right:22px}.hero h1{font-size:38px}}
 </style>
 </head>
 <body>
 <div id="toast" class="toast"><strong id="toastTitle">QUEST COMPLETATA</strong><span id="toastText"></span></div>
-<header><div class="brand">HUNTER <b>LOG</b> // TRAINING SYSTEM</div><button class="btn secondary small" id="notifyBtn">◈ Avvisi</button></header>
+<header><div class="brand">TRAINING <b>LOG</b> // DAILY PROGRESS</div><button class="btn secondary small" id="notifyBtn">◈ Avvisi</button></header>
 <main>
 <section id="home" class="page active">
- <div class="hero"><div class="eyebrow">SISTEMA // OBIETTIVO QUOTIDIANO</div><h1>Oggi da fare.</h1><p class="sub" id="todayDate"></p></div>
+ <div class="hero"><div class="eyebrow">PROGRESSO // OBIETTIVI QUOTIDIANI</div><h1>Oggi da fare.</h1><p class="sub" id="todayDate"></p></div>
  <div class="panel player">
-  <div class="player-top"><div class="avatar">⚔</div><div><div class="player-name">Cacciatore</div><div class="rank" id="rankName">LIVELLO IN VALUTAZIONE</div></div><div class="level"><strong id="playerLevel">LV. 1</strong><span>ESPERIENZA</span></div></div>
-  <div class="xp-head"><span>ESPERIENZA TOTALE</span><span id="xpText">0 / 500 XP</span></div><div class="bar"><i id="xpBar"></i></div>
+  <div class="player-top"><div class="avatar">✦</div><div class="level"><strong id="playerLevel">LV. 1</strong><span>DA 1 A 1000</span></div></div>
+  <div class="xp-head"><span>ESPERIENZA TOTALE</span><span id="xpText">0 XP</span></div><div class="bar"><i id="xpBar"></i></div>
  </div>
  <div class="statsgrid">
-  <div class="stat"><strong id="todayDone">0</strong><span>RIPETIZIONI COMPLETATE</span></div>
+  <div class="stat"><strong id="todayDone">0</strong><span>ESERCIZI COMPLETATI</span></div>
   <div class="stat"><strong id="todayPercent">0%</strong><span>PROGRESSO MISSIONE</span></div>
   <div class="stat"><strong id="streakHome">0 🔥</strong><span>GIORNI IN FILA</span></div>
-  <div class="stat"><strong id="todayRemaining">0</strong><span>RIPETIZIONI RIMANENTI</span></div>
+  <div class="stat"><strong id="todayRemaining">0</strong><span>ESERCIZI DA COMPLETARE</span></div>
  </div>
  <div class="sectionhead"><h2>Missione di oggi</h2><span class="tag" id="questStatus">IN ATTESA</span></div>
  <div class="panel"><div class="questhead"><span class="questicon">✦</span><b>OBIETTIVI GIORNALIERI</b></div><div class="progress-meta"><span>Completamento complessivo</span><b id="progressLabel">0%</b></div><div class="progress"><i id="dayBar"></i></div><div id="todayExercises"></div></div>
- <div class="note">Completa tutte le serie per terminare la missione giornaliera. Ogni ripetizione vale 1 XP. Mantieni la costanza: ogni giorno completato aumenta la tua serie.</div>
+ <div class="note">Completa gli obiettivi quotidiani per guadagnare esperienza. La costanza aumenta il punteggio; i giorni saltati lo riducono.</div>
 </section>
 <section id="stats" class="page">
- <div class="hero"><div class="eyebrow">SISTEMA // ARCHIVIO</div><h1>Registro cacciatore</h1><p class="sub">Il tuo percorso, misurato in esperienza e costanza.</p></div>
+ <div class="hero"><div class="eyebrow">PROGRESSO // STATISTICHE</div><h1>Statistiche</h1><p class="sub">Il tuo percorso, misurato in esperienza e costanza.</p></div>
  <div class="statsgrid">
-  <div class="stat"><strong id="allReps">0</strong><span>XP / RIPETIZIONI TOTALI</span></div>
-  <div class="stat"><strong id="allWorkouts">0</strong><span>MISSIONI COMPLETATE</span></div>
-  <div class="stat"><strong id="streak">0</strong><span>SERIE ATTUALE (GIORNI)</span></div>
-  <div class="stat"><strong id="bestStreak">0</strong><span>MIGLIOR SERIE</span></div>
+  <div class="stat"><strong id="allReps">0</strong><span>ESPERIENZA TOTALE</span></div>
+  <div class="stat"><strong id="allWorkouts">0</strong><span>GIORNATE COMPLETATE</span></div>
+  <div class="stat"><strong id="streak">0</strong><span>GIORNI CONSECUTIVI</span></div>
+  <div class="stat"><strong id="bestStreak">0</strong><span>RECORD GIORNI</span></div>
  </div>
  <div class="sectionhead"><h2>Totale per esercizio</h2></div><div class="panel" id="exerciseTotals"></div>
  <div class="sectionhead"><h2>Ultimi 7 giorni</h2></div><div class="panel"><canvas id="chart" width="640" height="240"></canvas></div>
  <div class="sectionhead"><h2>Storico missioni</h2></div><div class="panel" id="history"></div>
 </section>
 <section id="setup" class="page">
- <div class="hero"><div class="eyebrow">SISTEMA // PROGRAMMI E CONFIGURAZIONE</div><h1>Impostazioni</h1><p class="sub">Scegli un percorso annuale e adattalo al tuo livello.</p></div>
- <div class="sectionhead"><h2>Piani di allenamento</h2><span class="tag">52 SETTIMANE</span></div>
- <div class="panel"><p class="muted">Scegli un percorso. Gli obiettivi sono progressivi, con settimane di scarico e possibilità di modificare gli esercizi. Puoi cambiare piano in qualsiasi momento.</p><div id="planChoices"></div><div id="activePlanInfo" class="note" style="margin-top:12px">Nessun piano selezionato.</div></div>
+ <div class="hero"><div class="eyebrow">PROGRESSO // IMPOSTAZIONI</div><h1>Impostazioni</h1><p class="sub">Personalizza gli obiettivi della tua missione quotidiana.</p></div>
  <div class="sectionhead"><h2>I tuoi esercizi</h2><button class="btn small" id="addExercise">+ Aggiungi</button></div><div id="exerciseSettings"></div>
  <div class="sectionhead"><h2>Dati e backup</h2></div>
  <div class="panel"><p class="muted">I progressi restano salvati localmente su questo iPhone. Esporta periodicamente un backup per proteggerli.</p><div class="actions"><button class="btn secondary" id="exportData">Esporta backup</button><button class="btn secondary" id="importData">Importa backup</button></div><input type="file" id="importFile" accept="application/json" hidden></div>
@@ -79,9 +77,11 @@ canvas{width:100%;height:180px;background:#0b1422;border-radius:12px}dialog{back
 <nav><button class="active" data-page="home"><b>⌂</b>MISSIONE</button><button data-page="stats"><b>▤</b>STATISTICHE</button><button data-page="setup"><b>⚙</b>SISTEMA</button></nav>
 <dialog id="exerciseDialog">
  <h2 id="dialogTitle">Nuova missione</h2><label class="field">Nome esercizio</label><input id="exName" placeholder="Es. Flessioni">
- <div class="formgrid"><div><label class="field">Serie</label><input id="exSets" type="number" min="1" value="5"></div><div><label class="field">Totale giornaliero</label><input id="exTarget" type="number" min="1" value="100"></div></div>
+ <label class="field">Tipo di esercizio</label><select id="exType"><option value="reps">Ripetizioni / serie</option><option value="cardio">Tempo + distanza (es. camminata o corsa)</option></select>
+ <div id="repFields"><div class="formgrid"><div><label class="field">Serie</label><input id="exSets" type="number" min="1" value="5"></div><div><label class="field">Totale giornaliero</label><input id="exTarget" type="number" min="1" value="100"></div></div>
  <label class="field">Modalità ripetizioni</label><select id="exMode"><option value="fixed">Serie uguali (totale diviso serie)</option><option value="custom">Ripetizioni personalizzate per serie</option></select>
- <label class="field">Ripetizioni per serie (se personalizzate, separate da virgola)</label><input id="exCustom" placeholder="20, 20, 20, 20, 20">
+ <label class="field">Ripetizioni per serie (se personalizzate, separate da virgola)</label><input id="exCustom" placeholder="20, 20, 20, 20, 20"></div>
+ <div id="cardioFields" hidden><div class="formgrid"><div><label class="field">Obiettivo tempo (minuti)</label><input id="exMinutes" type="number" min="1" value="30"></div><div><label class="field">Obiettivo distanza (km)</label><input id="exKm" type="number" min="0.1" step="0.1" value="3"></div></div><p class="muted">Ogni giorno potrai registrare i minuti e i chilometri effettivamente completati.</p></div>
  <div class="actions"><button class="btn secondary" id="cancelExercise">Annulla</button><button class="btn" id="saveExercise">Salva obiettivo</button></div>
 </dialog>
 <script>
@@ -90,85 +90,101 @@ const localDate=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getM
 const today=()=>localDate();
 const dateObj=k=>new Date(k+'T12:00:00');
 const fmtDate=d=>dateObj(d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
-const defaults={exercises:[],days:{},calendar:{mode:'cycle',anchor:today(),pattern:['M','P','N','R'],times:{M:'17:30',P:'09:00',N:'16:00',R:'11:00'},overrides:{}},celebrated:{}};
+const defaults={exercises:[],days:{},calendar:{},celebrated:{},trackingStart:null};
 let data;try{data=JSON.parse(localStorage.getItem('wt-data'))||defaults}catch{data=defaults}
 data.exercises=data.exercises||[];data.days=data.days||{};data.celebrated=data.celebrated||{};
 function save(){localStorage.setItem('wt-data',JSON.stringify(data));render()}
 function repsFor(ex){if(ex.mode==='custom'&&ex.custom?.length)return ex.custom;let n=Math.floor(ex.target/ex.sets),r=ex.target%ex.sets;return Array.from({length:ex.sets},(_,i)=>n+(i<r?1:0))}
 function checksFor(date,ex){return data.days[date]?.sets?.[ex.id]||[]}
-function completed(date,ex){let arr=checksFor(date,ex),reps=repsFor(ex);return arr.reduce((s,v,i)=>s+(v?reps[i]||0:0),0)}
-function dayTotals(date){let target=0,done=0;data.exercises.forEach(ex=>{target+=repsFor(ex).reduce((a,b)=>a+b,0);done+=completed(date,ex)});return {target,done,full:target>0&&done>=target}}
+function completed(date,ex){let arr=checksFor(date,ex),reps=repsFor(ex);return arr.reduce((sum,v,i)=>sum+(v?reps[i]||0:0),0)}
+function metricFor(date,ex){return data.days[date]?.metrics?.[ex.id]||{minutes:0,km:0}}
+function exerciseProgress(date,ex){
+ if(ex.type==='cardio'){let m=metricFor(date,ex),mp=ex.goalMinutes?m.minutes/ex.goalMinutes:1,kp=ex.goalKm?m.km/ex.goalKm:1;return {ratio:Math.min(1,mp,kp),full:mp>=1&&kp>=1,summary:`${m.minutes||0} min · ${(Number(m.km)||0).toFixed(1)} km`}}
+ let total=repsFor(ex).reduce((a,b)=>a+b,0),done=completed(date,ex);return {ratio:Math.min(1,done/Math.max(1,total)),full:done>=total,summary:`${done}/${total} rip.`}
+}
+function dayTotals(date){let target=data.exercises.length,done=0,ratio=0;data.exercises.forEach(ex=>{let p=exerciseProgress(date,ex);if(p.full)done++;ratio+=p.ratio});return {target,done,ratio,full:target>0&&done===target,pct:target?ratio/target:0}}
 function dateShift(k,n){let d=dateObj(k);d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function streakAt(k){let n=0,cur=k;while(n<2000&&dayTotals(cur).full){n++;cur=dateShift(cur,-1)}return n}
-function bestStreak(){let keys=Object.keys(data.days).sort(),best=0,run=0,prev=null;keys.forEach(k=>{if(dayTotals(k).full){run=prev&&dateShift(prev,1)===k?run+1:1;best=Math.max(best,run)}else run=0;prev=k});return best}
-function rankFor(level){if(level>=50)return 'GRADO S · ÉLITE';if(level>=35)return 'GRADO A · VETERANO';if(level>=20)return 'GRADO B · ESPERTO';if(level>=10)return 'GRADO C · RISVEGLIATO';if(level>=5)return 'GRADO D · APPRENDISTA';return 'LIVELLO IN VALUTAZIONE'}
-function xpInfo(){let xp=0;Object.keys(data.days).forEach(d=>data.exercises.forEach(ex=>xp+=completed(d,ex)));let level=Math.floor(xp/500)+1,into=xp%500;return {xp,level,into}}
+function streakAt(k){let current=dayTotals(k);let cur=current.full?k:dateShift(k,-1),n=0;while(n<2000&&dayTotals(cur).full){n++;cur=dateShift(cur,-1)}return n}
+function bestStreak(){let start=data.trackingStart||Object.keys(data.days).sort()[0];if(!start)return 0;let best=0,run=0;for(let k=start;k<=today();k=dateShift(k,1)){if(dayTotals(k).full){run++;best=Math.max(best,run)}else run=0}return best}
+function xpInfo(){
+ let start=data.trackingStart||Object.keys(data.days).sort()[0];if(!start||!data.exercises.length)return {xp:0,level:1,into:0,next:100};
+ let total=0,run=0;
+ for(let k=start;k<=today();k=dateShift(k,1)){
+  let t=dayTotals(k);
+  if(k===today()){
+   total+=Math.round(t.pct*100);
+   if(t.full)total+=25+Math.min(25,run);
+  }else if(t.full){run++;total+=100+Math.min(25,run*2)}
+  else{run=0;total-=50}
+ }
+ total=Math.max(0,total);
+ let level=Math.min(1000,Math.floor(total/100)+1),into=level===1000?100:total%100;
+ return {xp:total,level,into,next:100};
+}
 function notifyCompletion(streak){let title=streak>=50&&streak%50===0?'TRAGUARDO SBL0CCATO':'MISSIONE COMPLETATA';let msg=streak>=50&&streak%50===0?`${streak} giorni consecutivi. Sei diventato una leggenda.`:`Continua così: giorno ${streak} di fila!`;showToast(title,msg);if('Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body:msg,tag:'streak-'+today()})}catch(e){}}}
 let toastTimer;function showToast(t,m){$('toastTitle').textContent=t;$('toastText').textContent=m;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),6500)}
 function checkNewCompletion(){let d=today(),full=dayTotals(d).full;if(full&&!data.celebrated[d]){data.celebrated[d]=true;localStorage.setItem('wt-data',JSON.stringify(data));notifyCompletion(streakAt(d))}}
 function renderHome(){
- let d=today(),tot=dayTotals(d),pct=tot.target?Math.round(tot.done/tot.target*100):0,st=streakAt(d),xp=xpInfo();
- $('todayDate').textContent=fmtDate(d);$('todayDone').textContent=tot.done.toLocaleString('it-IT');$('todayPercent').textContent=pct+'%';$('streakHome').textContent=st+' 🔥';$('todayRemaining').textContent=Math.max(0,tot.target-tot.done).toLocaleString('it-IT');
+ let d=today(),tot=dayTotals(d),pct=Math.round(tot.pct*100),st=streakAt(d),xp=xpInfo();
+ $('todayDate').textContent=fmtDate(d);$('todayDone').textContent=tot.done+' / '+tot.target;$('todayPercent').textContent=pct+'%';$('streakHome').textContent=st+' 🔥';$('todayRemaining').textContent=Math.max(0,tot.target-tot.done);
  $('progressLabel').textContent=pct+'%';$('dayBar').style.width=Math.min(100,pct)+'%';$('questStatus').textContent=tot.full?'COMPLETATA':tot.target?'IN CORSO':'NESSUN OBIETTIVO';
- $('playerLevel').textContent='LV. '+xp.level;$('rankName').textContent=rankFor(xp.level);$('xpText').textContent=`${xp.into} / 500 XP`;$('xpBar').style.width=(xp.into/5)+'%';
- let html='';if(!data.exercises.length)html='<div class="empty">Nessun obiettivo attivo.<br>Apri il Sistema e crea la tua prima missione.</div>';
- data.exercises.forEach(ex=>{let reps=repsFor(ex),checks=checksFor(d,ex),exDone=completed(d,ex),exTarget=reps.reduce((a,b)=>a+b,0);html+=`<div class="exercise"><div class="ex-top"><div class="ex-title">${esc(ex.name)}</div><span class="pill">${exDone}/${exTarget}</span></div><div class="progress"><i style="width:${Math.min(100,exDone/Math.max(1,exTarget)*100)}%"></i></div>`;reps.forEach((n,i)=>{html+=`<div class="setrow ${checks[i]?'done':''}"><label><input type="checkbox" data-ex="${ex.id}" data-set="${i}" ${checks[i]?'checked':''}><span class="setname">Serie ${i+1}</span></label><span class="muted">${n} ripetizioni</span></div>`});html+='</div>'});
- $('todayExercises').innerHTML=html;$('todayExercises').querySelectorAll('input[type=checkbox]').forEach(ch=>ch.addEventListener('change',e=>{let exid=e.target.dataset.ex,i=+e.target.dataset.set;if(!data.days[d])data.days[d]={sets:{}};let arr=data.days[d].sets[exid]||[];arr[i]=e.target.checked;data.days[d].sets[exid]=arr;localStorage.setItem('wt-data',JSON.stringify(data));let wasCelebrated=!!data.celebrated[d];render();if(!wasCelebrated)checkNewCompletion();}));
-}
-function renderStats(){let all=0,days=Object.keys(data.days).sort(),workouts=0,totals={};data.exercises.forEach(e=>totals[e.id]=0);days.forEach(d=>{let t=dayTotals(d);all+=t.done;if(t.full)workouts++;data.exercises.forEach(ex=>totals[ex.id]=(totals[ex.id]||0)+completed(d,ex))});$('allReps').textContent=all.toLocaleString('it-IT');$('allWorkouts').textContent=workouts;$('streak').textContent=streakAt(today());$('bestStreak').textContent=bestStreak();$('exerciseTotals').innerHTML=data.exercises.length?data.exercises.map(e=>`<div class="dayitem"><span>${esc(e.name)}</span><b>${(totals[e.id]||0).toLocaleString('it-IT')} XP</b></div>`).join(''):'<p class="muted">Aggiungi obiettivi per iniziare.</p>';$('history').innerHTML=days.filter(d=>dayTotals(d).done>0).slice(-10).reverse().map(d=>`<div class="dayitem"><span>${fmtDate(d)}</span><b>${dayTotals(d).done.toLocaleString('it-IT')} rip. ${dayTotals(d).full?'✓':''}</b></div>`).join('')||'<p class="muted">Nessuna missione registrata.</p>';drawChart()}
-function drawChart(){let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let vals=[];for(let i=6;i>=0;i--){let k=dateShift(today(),-i);vals.push(dayTotals(k).done)}let max=Math.max(10,...vals),pad=28,bw=48,gap=(w-2*pad-7*bw)/6;ctx.strokeStyle='#334155';ctx.fillStyle='#91a2bc';ctx.font='16px sans-serif';vals.forEach((v,i)=>{let x=pad+i*(bw+gap),bh=(h-65)*v/max;ctx.fillStyle='#d7d7d7';ctx.fillRect(x,h-35-bh,bw,bh);ctx.fillStyle='#91a2bc';ctx.fillText(['D','L','M','M','G','V','S'][i],x+15,h-10);ctx.fillText(String(v),x+8,h-43-bh)})}
-
-const PLAN_LIBRARY=[
- {id:'marine',name:'MARINE TRAINING',subtitle:'Preparazione fisica ispirata ai test USMC',tone:'MILITARY',days:4,desc:'Forza a corpo libero, trazioni, core, corsa e condizionamento. Non è un programma ufficiale USMC né sostituisce un preparatore.',weeks:[
-  ['Push-up',3,8],['Squat a corpo libero',3,12],['Plank',3,20],['Camminata/corsa',1,15],['Burpees',2,5],['Pull-up o negative',3,3],['Affondi',3,8],['Corsa o camminata veloce',1,20]
- ],progress:'Incremento graduale di volume e corsa; ogni 4ª settimana riduce il volume per recuperare.'},
- {id:'everyday',name:'EVERYDAY ATHLETE',subtitle:'Da sedentario a persona sportiva in 12 mesi',tone:'FOUNDATION',days:3,desc:'Percorso equilibrato e accessibile: forza generale, mobilità, addome e fiato. Pensato per costruire costanza prima dell’intensità.',weeks:[
-  ['Push-up inclinati o classici',3,6],['Squat',3,10],['Glute bridge',3,12],['Dead bug',3,8],['Plank',3,15],['Camminata veloce',1,20],['Rematore con zaino',3,10],['Step-up',3,8]
- ],progress:'Aumenti piccoli ogni settimana, esercizi più difficili quando la tecnica è stabile; scarico ogni 4ª settimana.'},
- {id:'hunter',name:'HUNTER PROTOCOL',subtitle:'Il percorso ibrido: forza, agilità e resistenza',tone:'HYBRID',days:4,desc:'Il percorso più completo: calisthenics, circuiti, scatti, burpees, core e mobilità. Obiettivo: un fisico atletico e versatile.',weeks:[
-  ['Push-up',3,8],['Pull-up / negative',3,3],['Burpees',3,5],['Reverse lunge',3,8],['Hollow hold',3,15],['Mountain climber',3,20],['Corsa facile',1,15],['Bear crawl',3,10]
- ],progress:'Progressione su ripetizioni, tempo sotto tensione e densità dei circuiti; test ogni 8 settimane e scarico ogni 4ª.'}
-];
-function planWeek(){let p=data.plan;if(!p?.start)return 1;let a=dateObj(p.start),b=dateObj(today());return Math.max(1,Math.min(52,Math.floor((b-a)/604800000)+1))}
-function planFactor(week){let factor=1+Math.min(0.9,(week-1)*0.035);if(week%4===0)factor*=0.75;return factor}
-function scaledPlanExercises(plan,week){
- let factor=planFactor(week);
- return plan.weeks.map((e,i)=>({name:e[0],sets:e[1],reps:Math.max(1,Math.round(e[2]*factor)),mode:'fixed'}));
-}
-function syncPlanProgression(){
- if(!data.plan?.id)return;
- const w=planWeek(),old=data.plan.appliedWeek||1;
- if(w<=old)return;
- const ratio=planFactor(w)/planFactor(old);
- data.exercises=data.exercises.map(ex=>{
-   const base=ex.planBaseTarget||ex.target||1;
-   const target=Math.max(1,Math.round(base*planFactor(w)));
-   const sets=ex.sets||1;
-   return {...ex,target,planBaseTarget:base,planBaseSets:sets};
+ $('playerLevel').textContent='LV. '+xp.level;$('xpText').textContent=`${xp.xp.toLocaleString('it-IT')} XP · ${xp.level===1000?'LIVELLO MASSIMO':xp.into+' / 100 XP'}`;$('xpBar').style.width=(xp.into)+'%';
+ let html='';if(!data.exercises.length)html='<div class="empty">Nessun obiettivo attivo.<br>Apri Impostazioni per aggiungere esercizi.</div>';
+ data.exercises.forEach(ex=>{
+  let p=exerciseProgress(d,ex);
+  html+=`<div class="exercise"><div class="ex-top"><div class="ex-title">${esc(ex.name)}</div><span class="pill">${p.full?'COMPLETATO':Math.round(p.ratio*100)+'%'}</span></div><div class="progress"><i style="width:${Math.min(100,p.ratio*100)}%"></i></div>`;
+  if(ex.type==='cardio'){
+   let m=metricFor(d,ex);
+   html+=`<div class="formgrid"><div><label class="field">Tempo svolto · min</label><input type="number" min="0" step="1" inputmode="decimal" data-metric="${ex.id}" data-field="minutes" value="${m.minutes||''}" placeholder="0"></div><div><label class="field">Distanza · km</label><input type="number" min="0" step="0.1" inputmode="decimal" data-metric="${ex.id}" data-field="km" value="${m.km||''}" placeholder="0.0"></div></div><p class="muted">Obiettivo: ${ex.goalMinutes} min · ${Number(ex.goalKm).toFixed(1)} km</p>`;
+  }else{
+   let reps=repsFor(ex),checks=checksFor(d,ex),exDone=completed(d,ex),exTarget=reps.reduce((a,b)=>a+b,0);
+   html+=`<div class="muted" style="margin-top:8px">${exDone}/${exTarget} ripetizioni</div>`;
+   reps.forEach((n,i)=>{html+=`<div class="setrow ${checks[i]?'done':''}"><label><input type="checkbox" data-ex="${ex.id}" data-set="${i}" ${checks[i]?'checked':''}><span class="setname">Serie ${i+1}</span></label><span class="muted">${n} ripetizioni</span></div>`});
+  }
+  html+='</div>';
  });
- data.plan.appliedWeek=w;
- localStorage.setItem('wt-data',JSON.stringify(data));
+ $('todayExercises').innerHTML=html;
+ $('todayExercises').querySelectorAll('input[type=checkbox]').forEach(ch=>ch.addEventListener('change',e=>{let exid=e.target.dataset.ex,i=+e.target.dataset.set;if(!data.days[d])data.days[d]={sets:{},metrics:{}};let arr=data.days[d].sets?.[exid]||[];arr[i]=e.target.checked;data.days[d].sets=data.days[d].sets||{};data.days[d].sets[exid]=arr;localStorage.setItem('wt-data',JSON.stringify(data));let was=!!data.celebrated[d];render();if(!was)checkNewCompletion();}));
+ $('todayExercises').querySelectorAll('[data-metric]').forEach(inp=>inp.addEventListener('change',e=>{let id=e.target.dataset.metric,field=e.target.dataset.field,val=Math.max(0,Number(e.target.value)||0);if(!data.days[d])data.days[d]={sets:{},metrics:{}};data.days[d].metrics=data.days[d].metrics||{};data.days[d].metrics[id]=data.days[d].metrics[id]||{minutes:0,km:0};data.days[d].metrics[id][field]=val;localStorage.setItem('wt-data',JSON.stringify(data));let was=!!data.celebrated[d];render();if(!was)checkNewCompletion();}));
 }
-function selectPlan(id){
- const p=PLAN_LIBRARY.find(x=>x.id===id);if(!p)return;
- if(!confirm('Attivare '+p.name+'? Potrai comunque modificare o rimuovere ogni esercizio.'))return;
- const w=1;data.plan={id,start:today(),appliedWeek:1};data.exercises=scaledPlanExercises(p,w).map(e=>({...e,id:crypto.randomUUID(),target:e.sets*e.reps,planBaseTarget:e.sets*e.reps,custom:[]}));
- save();showToast('PERCORSO ATTIVATO',p.name+' · Settimana 1. Modifica gli esercizi quando vuoi.');
+function renderStats(){
+ let days=Object.keys(data.days).sort(),workouts=0,totals={};
+ data.exercises.forEach(e=>totals[e.id]=0);
+ days.forEach(d=>{let t=dayTotals(d);if(t.full)workouts++;data.exercises.forEach(ex=>{let p=exerciseProgress(d,ex);if(ex.type==='cardio'){let m=metricFor(d,ex);totals[ex.id]=(totals[ex.id]||0)+m.km}else totals[ex.id]=(totals[ex.id]||0)+completed(d,ex)})});
+ let xp=xpInfo();$('allReps').textContent=xp.xp.toLocaleString('it-IT');$('allWorkouts').textContent=workouts;$('streak').textContent=streakAt(today());$('bestStreak').textContent=bestStreak();
+ $('exerciseTotals').innerHTML=data.exercises.length?data.exercises.map(e=>`<div class="dayitem"><span>${esc(e.name)}</span><b>${e.type==='cardio'?(totals[e.id]||0).toFixed(1)+' km':(totals[e.id]||0).toLocaleString('it-IT')+' rip.'}</b></div>`).join(''):'<p class="muted">Aggiungi obiettivi per iniziare.</p>';
+ $('history').innerHTML=days.filter(d=>dayTotals(d).done>0||dayTotals(d).pct>0).slice(-10).reverse().map(d=>`<div class="dayitem"><span>${fmtDate(d)}</span><b>${dayTotals(d).done}/${dayTotals(d).target} esercizi ${dayTotals(d).full?'✓':''}</b></div>`).join('')||'<p class="muted">Nessun allenamento registrato.</p>';drawChart()
 }
-function renderPlans(){
- const active=data.plan?.id;
- $('planChoices').innerHTML=PLAN_LIBRARY.map(p=>`<div class="exercise-config"><div class="ex-top"><b>${p.name}</b><span class="pill">${p.days} GIORNI / SETT.</span></div><p class="muted">${p.subtitle}</p><p class="muted">${p.desc}</p><p class="muted"><b>Progressione:</b> ${p.progress}</p><button class="btn ${active===p.id?'':'secondary'} small" data-plan="${p.id}">${active===p.id?'Piano attivo':'Scegli questo piano'}</button></div>`).join('');
- $('planChoices').querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>selectPlan(b.dataset.plan));
- const p=PLAN_LIBRARY.find(x=>x.id===active);
- $('activePlanInfo').textContent=p?`Piano attivo: ${p.name} · Settimana ${planWeek()} di 52. Puoi modificare liberamente gli esercizi nella sezione qui sotto.`:'Seleziona un piano per generare il tuo programma iniziale.';
-}
-function renderSettings(){renderPlans();$('exerciseSettings').innerHTML=data.exercises.map(e=>`<div class="exercise-config"><div class="ex-top"><b>${esc(e.name)}</b><button class="btn secondary small" data-edit="${e.id}">Modifica</button></div><p class="muted">${e.sets} serie · ${repsFor(e).reduce((a,b)=>a+b,0)} ripetizioni al giorno</p><button class="btn danger small" data-delete="${e.id}">Elimina</button></div>`).join('')||'<div class="empty">Nessun obiettivo configurato.</div>';$('exerciseSettings').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openExercise(b.dataset.edit));$('exerciseSettings').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare questo esercizio? I dati storici già registrati resteranno nel backup.')){data.exercises=data.exercises.filter(e=>e.id!==b.dataset.delete);save()}})}
-function render(){syncPlanProgression();renderHome();renderStats();renderSettings()}
+function drawChart(){let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let vals=[];for(let i=6;i>=0;i--){let k=dateShift(today(),-i);vals.push(dayTotals(k).done)}let max=Math.max(10,...vals),pad=28,bw=48,gap=(w-2*pad-7*bw)/6;ctx.strokeStyle='#334155';ctx.fillStyle='#91a2bc';ctx.font='16px sans-serif';vals.forEach((v,i)=>{let x=pad+i*(bw+gap),bh=(h-65)*v/max;ctx.fillStyle='#54d9ff';ctx.fillRect(x,h-35-bh,bw,bh);ctx.fillStyle='#91a2bc';ctx.fillText(['D','L','M','M','G','V','S'][i],x+15,h-10);ctx.fillText(String(v),x+8,h-43-bh)})}
+function renderSettings(){$('exerciseSettings').innerHTML=data.exercises.map(e=>`<div class="exercise-config"><div class="ex-top"><b>${esc(e.name)}</b><button class="btn secondary small" data-edit="${e.id}">Modifica</button></div><p class="muted">${e.type==='cardio'?e.goalMinutes+' min · '+Number(e.goalKm).toFixed(1)+' km al giorno':e.sets+' serie · '+repsFor(e).reduce((a,b)=>a+b,0)+' ripetizioni al giorno'}</p><button class="btn danger small" data-delete="${e.id}">Elimina</button></div>`).join('')||'<div class="empty">Nessun obiettivo configurato.</div>';$('exerciseSettings').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openExercise(b.dataset.edit));$('exerciseSettings').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare questo esercizio? I dati storici già registrati resteranno nel backup.')){data.exercises=data.exercises.filter(e=>e.id!==b.dataset.delete);save()}})}
+function render(){renderHome();renderStats();renderSettings()}
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='stats')renderStats()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-let editing=null;function openExercise(id){editing=id||null;let e=data.exercises.find(x=>x.id===id);$('dialogTitle').textContent=e?'Modifica obiettivo':'Nuova missione';$('exName').value=e?.name||'';$('exSets').value=e?.sets||5;$('exTarget').value=e?.target||100;$('exMode').value=e?.mode||'fixed';$('exCustom').value=e?.custom?.join(', ')||'';$('exerciseDialog').showModal()}
+let editing=null;
+function toggleExerciseType(){let cardio=$('exType').value==='cardio';$('repFields').hidden=cardio;$('cardioFields').hidden=!cardio}
+$('exType').onchange=toggleExerciseType;
+function openExercise(id){
+ editing=id||null;let e=data.exercises.find(x=>x.id===id);
+ $('dialogTitle').textContent=e?'Modifica obiettivo':'Nuovo esercizio';
+ $('exName').value=e?.name||'';$('exSets').value=e?.sets||5;$('exTarget').value=e?.target||100;$('exMode').value=e?.mode||'fixed';$('exCustom').value=e?.custom?.join(', ')||'';
+ $('exType').value=e?.type||'reps';$('exMinutes').value=e?.goalMinutes||30;$('exKm').value=e?.goalKm??3;toggleExerciseType();$('exerciseDialog').showModal()
+}
 $('addExercise').onclick=()=>openExercise();$('cancelExercise').onclick=()=>$('exerciseDialog').close();
-$('saveExercise').onclick=()=>{let name=$('exName').value.trim(),sets=Math.max(1,+$('exSets').value),target=Math.max(1,+$('exTarget').value),mode=$('exMode').value,custom=$('exCustom').value.split(',').map(x=>+x.trim()).filter(x=>x>0);if(!name){alert('Inserisci il nome dell’esercizio.');return}if(mode==='custom'&&custom.length!==sets){alert('Inserisci una quantità per ogni serie.');return}let previous=data.exercises.find(x=>x.id===editing);let e={id:editing||crypto.randomUUID(),name,sets,target,planBaseTarget:editing?target:undefined,mode,custom:mode==='custom'?custom:[]};if(editing)data.exercises=data.exercises.map(x=>x.id===editing?e:x);else data.exercises.push(e);$('exerciseDialog').close();save()};
+$('saveExercise').onclick=()=>{
+ let name=$('exName').value.trim(),type=$('exType').value;
+ if(!name){alert('Inserisci il nome dell’esercizio.');return}
+ let e={id:editing||crypto.randomUUID(),name,type};
+ if(type==='cardio'){
+  e.goalMinutes=Math.max(1,+$('exMinutes').value||1);e.goalKm=Math.max(0.1,+$('exKm').value||0.1);e.sets=1;e.target=1;e.mode='fixed';e.custom=[];
+ }else{
+  let sets=Math.max(1,+$('exSets').value),target=Math.max(1,+$('exTarget').value),mode=$('exMode').value,custom=$('exCustom').value.split(',').map(x=>+x.trim()).filter(x=>x>0);
+  if(mode==='custom'&&custom.length!==sets){alert('Inserisci una quantità per ogni serie.');return}
+  Object.assign(e,{sets,target,mode,custom:mode==='custom'?custom:[]});
+ }
+ if(!data.trackingStart)data.trackingStart=today();
+ if(editing)data.exercises=data.exercises.map(x=>x.id===editing?e:x);else data.exercises.push(e);
+ $('exerciseDialog').close();save()
+};
 async function requestNotifications(){if(!('Notification'in window)){alert('Questo browser non supporta le notifiche. Gli avvisi appariranno comunque dentro l’app.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notifiche abilitate: riceverai gli avvisi di completamento quando il browser li consente.':'Permesso non concesso. Vedrai comunque gli avvisi all’interno dell’app.')}
 $('notifyBtn').onclick=requestNotifications;$('notifySettings').onclick=requestNotifications;
 $('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hunter-log-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};

@@ -1,12 +1,12 @@
 {
-  "name": "Hunter Log — Training System",
-  "short_name": "Hunter Log",
+  "name": "Training Log",
+  "short_name": "Training Log",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "description": "Allenamento personale con percorsi annuali, progressi e statistiche.",
+  "description": "Allenamento personale, livelli 1-1000 e statistiche.",
   "icons": [
     {
       "src": "apple-touch-icon.png",
