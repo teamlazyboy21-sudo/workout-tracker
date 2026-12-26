@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Workout">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Workout Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1b;--panel:#121a2b;--panel2:#1a2539;--line:#29364d;--txt:#f4f7fb;--muted:#9aa8bd;--accent:#9be15d;--accent2:#72c83b;--red:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17233a 0,#090e1b 55%);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:22px 18px 12px;max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:13px;letter-spacing:2px;color:var(--muted);font-weight:800}.brand b{color:var(--accent)}
+main{max-width:760px;margin:auto;padding:8px 16px 100px}.hero{padding:18px 2px 20px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:32px;margin:7px 0}.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:linear-gradient(145deg,#172238,#101827);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}.stat strong{font-size:27px;display:block;margin-bottom:3px}.stat span,.muted{color:var(--muted);font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--accent);color:#14200c;font-weight:800;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}.btn.small{padding:8px 10px;font-size:12px}
+.progress{height:8px;background:#28344a;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--accent);border-radius:20px;width:0}
+.exercise{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}.ex-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.ex-title{font-weight:800;font-size:16px}.pill{font-size:11px;color:var(--accent);background:#263b2b;padding:5px 8px;border-radius:20px}
+.setrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #263247;margin-top:8px}.setrow label{display:flex;align-items:center;gap:10px}.setrow input[type=checkbox]{width:21px;height:21px;accent-color:var(--accent)}.setrow.done .setname{text-decoration:line-through;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d1423f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:180px;background:none;border:0;color:var(--muted);font-size:11px;padding:7px 2px;cursor:pointer}nav button.active{color:var(--accent)}nav b{display:block;font-size:18px;margin-bottom:3px}
+.page{display:none}.page.active{display:block}
+input,select{background:#0b1220;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;font:inherit;margin:5px 0 12px}
+label.field{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exercise-config{padding:12px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--panel)}
+.empty{text-align:center;color:var(--muted);padding:30px 12px}
+.dayitem{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+.note{background:#202b3e;border-left:3px solid var(--accent);padding:12px;border-radius:9px;color:#cbd5e1;font-size:12px;line-height:1.5}
+canvas{width:100%;height:180px;background:#0e1727;border-radius:12px}
+dialog{background:#111a2b;color:var(--txt);border:1px solid var(--line);border-radius:18px;width:min(92vw,480px);padding:20px}dialog::backdrop{background:#000a}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
+@media(min-width:600px){main{padding-left:22px;padding-right:22px}.hero h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header><div class="brand">WORKOUT <b>TRACKER</b></div><button class="btn secondary small" id="notifyBtn">🔔 Notifiche</button></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow" id="todayLabel">IL TUO ALLENAMENTO</div><h1>Costanza. Un giorno alla volta.</h1><p class="sub" id="todayDate"></p></div>
+ <div class="grid">
+  <div class="stat"><strong id="todayDone">0</strong><span>Ripetizioni oggi</span></div>
+  <div class="stat"><strong id="todayPercent">0%</strong><span>Completamento</span></div>
+ </div>
+ <div class="card"><div class="ex-top"><div><div class="muted">PROSSIMO PROMEMORIA</div><strong id="reminderTime" style="font-size:25px">—</strong></div><span class="pill" id="shiftPill">Riposo</span></div><p class="muted" id="reminderDesc">Imposta il tuo calendario e l'orario.</p></div>
+ <div class="sectionhead"><h2>Allenamento di oggi</h2><button class="btn small secondary" onclick="showPage('setup')">Gestisci</button></div>
+ <div id="todayExercises"></div>
+ <div class="note">Spunta ogni serie quando l'hai completata. I totali vengono registrati giorno per giorno su questo dispositivo.</div>
+</section>
+<section id="stats" class="page">
+ <div class="hero"><div class="eyebrow">IL TUO PERCORSO</div><h1>Progressi</h1><p class="sub">Ogni ripetizione conta.</p></div>
+ <div class="grid">
+  <div class="stat"><strong id="allReps">0</strong><span>Ripetizioni totali</span></div>
+  <div class="stat"><strong id="allWorkouts">0</strong><span>Giornate allenate</span></div>
+  <div class="stat"><strong id="streak">0</strong><span>Giorni consecutivi</span></div>
+  <div class="stat"><strong id="exerciseCount">0</strong><span>Esercizi attivi</span></div>
+ </div>
+ <div class="sectionhead"><h2>Totale per esercizio</h2></div><div class="card" id="exerciseTotals"></div>
+ <div class="sectionhead"><h2>Ultimi 7 giorni</h2></div><div class="card"><canvas id="chart" width="640" height="240"></canvas></div>
+ <div class="sectionhead"><h2>Storico recente</h2></div><div class="card" id="history"></div>
+</section>
+<section id="setup" class="page">
+ <div class="hero"><div class="eyebrow">PERSONALIZZA</div><h1>Impostazioni</h1><p class="sub">Esercizi, turni e promemoria.</p></div>
+ <div class="sectionhead"><h2>I tuoi esercizi</h2><button class="btn small" id="addExercise">+ Aggiungi</button></div>
+ <div id="exerciseSettings"></div>
+ <div class="sectionhead"><h2>Calendario turni</h2></div>
+ <div class="card">
+  <label class="field">Modalità calendario</label><select id="calendarMode"><option value="cycle">Ciclo automatico</option><option value="manual">Manuale giorno per giorno</option></select>
+  <div id="cycleSettings">
+   <label class="field">Data di riferimento del ciclo (giorno 1 = mattina)</label><input type="date" id="anchorDate">
+   <label class="field">Sequenza del ciclo</label><input id="cyclePattern" value="M,P,N,R" placeholder="M,P,N,R">
+   <p class="muted">Usa M = mattina, P = pomeriggio, N = notte, R = riposo. Puoi cambiare la sequenza.</p>
+  </div>
+  <label class="field">Orario allenamento - mattina</label><input type="time" id="timeM" value="17:30">
+  <label class="field">Orario allenamento - pomeriggio</label><input type="time" id="timeP" value="09:00">
+  <label class="field">Orario allenamento - notte</label><input type="time" id="timeN" value="16:00">
+  <label class="field">Orario allenamento - riposo</label><input type="time" id="timeR" value="11:00">
+  <button class="btn" id="saveCalendar">Salva calendario</button>
+ </div>
+ <div class="sectionhead"><h2>Eccezioni manuali</h2></div>
+ <div class="card">
+  <p class="muted">Puoi sovrascrivere il turno automatico per una data specifica.</p>
+  <label class="field">Data</label><input type="date" id="overrideDate">
+  <label class="field">Turno</label><select id="overrideShift"><option value="M">Mattina</option><option value="P">Pomeriggio</option><option value="N">Notte</option><option value="R">Riposo</option></select>
+  <button class="btn secondary" id="saveOverride">Aggiungi eccezione</button><div id="overrides"></div>
+ </div>
+ <div class="sectionhead"><h2>Dati e backup</h2></div>
+ <div class="card">
+  <p class="muted">I dati sono salvati localmente nel browser. Esporta periodicamente un backup JSON per non perderli.</p>
+  <div class="actions"><button class="btn secondary" id="exportData">Esporta backup</button><button class="btn secondary" id="importData">Importa backup</button></div>
+  <input type="file" id="importFile" accept="application/json" hidden>
+ </div>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="home"><b>⌂</b>Oggi</button>
+ <button data-page="stats"><b>▥</b>Statistiche</button>
+ <button data-page="setup"><b>⚙</b>Impostazioni</button>
+</nav>
+<dialog id="exerciseDialog">
+ <h2 id="dialogTitle">Nuovo esercizio</h2>
+ <label class="field">Nome esercizio</label><input id="exName" placeholder="Es. Flessioni">
+ <div class="formgrid"><div><label class="field">Serie</label><input id="exSets" type="number" min="1" value="5"></div><div><label class="field">Totale giornaliero</label><input id="exTarget" type="number" min="1" value="100"></div></div>
+ <label class="field">Modalità ripetizioni</label><select id="exMode"><option value="fixed">Serie uguali (totale diviso serie)</option><option value="custom">Ripetizioni personalizzate per serie</option></select>
+ <label class="field">Ripetizioni per serie (se personalizzate, separate da virgola)</label><input id="exCustom" placeholder="20, 20, 20, 20, 20">
+ <div class="actions"><button class="btn secondary" id="cancelExercise">Annulla</button><button class="btn" id="saveExercise">Salva esercizio</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+const defaultData={exercises:[],days:{},calendar:{mode:'cycle',anchor:today(),pattern:['M','P','N','R'],times:{M:'17:30',P:'09:00',N:'16:00',R:'11:00'},overrides:{}}};
+let data;
+try{data=JSON.parse(localStorage.getItem('wt-data'))||defaultData}catch{data=defaultData}
+function save(){localStorage.setItem('wt-data',JSON.stringify(data));render()}
+function shiftFor(date){
+ const c=data.calendar;
+ if(c.overrides[date])return c.overrides[date];
+ if(c.mode==='manual')return 'R';
+ const a=new Date(c.anchor+'T12:00:00'),b=new Date(date+'T12:00:00');
+ const diff=Math.round((b-a)/86400000),p=c.pattern.length||4;
+ return c.pattern[((diff%p)+p)%p]||'R';
+}
+function shiftName(s){return ({M:'Mattina',P:'Pomeriggio',N:'Notte',R:'Riposo'})[s]||'Riposo'}
+function dayRecord(date){if(!data.days[date])data.days[date]={sets:{}};return data.days[date]}
+function repsFor(ex){if(ex.mode==='custom'&&ex.custom?.length)return ex.custom;let n=Math.floor(ex.target/ex.sets),r=ex.target%ex.sets;return Array.from({length:ex.sets},(_,i)=>n+(i<r?1:0))}
+function completed(date,ex){let arr=dayRecord(date).sets[ex.id]||[];return arr.reduce((s,v,i)=>s+(v?repsFor(ex)[i]||0:0),0)}
+function renderHome(){
+ const d=today(),shift=shiftFor(d),time=data.calendar.times[shift]||'—';
+ $('todayDate').textContent=fmtDate(d);
+ $('shiftPill').textContent=shiftName(shift);
+ $('reminderTime').textContent=shift==='R'?'Riposo':time;
+ $('reminderDesc').textContent=shift==='R'?'Giornata di recupero':`Promemoria previsto per le ${time}`;
+ let total=0,done=0,html='';
+ if(!data.exercises.length)html='<div class="empty">Non hai ancora aggiunto esercizi.<br>Vai su Impostazioni per iniziare.</div>';
+ data.exercises.forEach(ex=>{
+  const reps=repsFor(ex),checks=dayRecord(d).sets[ex.id]||[];
+  const exDone=completed(d,ex),exTarget=reps.reduce((a,b)=>a+b,0);total+=exTarget;done+=exDone;
+  html+=`<div class="exercise"><div class="ex-top"><div class="ex-title">${esc(ex.name)}</div><span class="pill">${exDone}/${exTarget}</span></div><div class="progress"><i style="width:${Math.min(100,exDone/exTarget*100)}%"></i></div>`;
+  reps.forEach((n,i)=>{html+=`<div class="setrow ${checks[i]?'done':''}"><label><input type="checkbox" data-ex="${ex.id}" data-set="${i}" ${checks[i]?'checked':''}><span class="setname">Serie ${i+1}</span></label><span class="muted">${n} ripetizioni</span></div>`});
+  html+='</div>';
+ });
+ $('todayExercises').innerHTML=html;
+ $('todayExercises').querySelectorAll('input[type=checkbox]').forEach(ch=>ch.addEventListener('change',e=>{
+  const exid=e.target.dataset.ex,i=+e.target.dataset.set,arr=dayRecord(d).sets[exid]||[];
+  arr[i]=e.target.checked;dayRecord(d).sets[exid]=arr;save();
+ }));
+ $('todayDone').textContent=done.toLocaleString('it-IT');$('todayPercent').textContent=(total?Math.round(done/total*100):0)+'%';
+}
+function renderStats(){
+ let all=0,days=Object.keys(data.days).sort(),workouts=0,totals={};
+ data.exercises.forEach(e=>totals[e.id]=0);
+ days.forEach(d=>{let dayTotal=0;data.exercises.forEach(ex=>{let n=completed(d,ex);totals[ex.id]=(totals[ex.id]||0)+n;dayTotal+=n});all+=dayTotal;if(dayTotal>0)workouts++});
+ $('allReps').textContent=all.toLocaleString('it-IT');$('allWorkouts').textContent=workouts;
+ $('exerciseCount').textContent=data.exercises.length;
+ let streak=0,dt=new Date();for(let i=0;i<366;i++){let key=dt.toISOString().slice(0,10),sum=data.exercises.reduce((a,e)=>a+completed(key,e),0);if(sum>0)streak++;else if(i>0)break;dt.setDate(dt.getDate()-1)}$('streak').textContent=streak;
+ $('exerciseTotals').innerHTML=data.exercises.length?data.exercises.map(e=>`<div class="dayitem"><span>${esc(e.name)}</span><b>${(totals[e.id]||0).toLocaleString('it-IT')}</b></div>`).join(''):'<p class="muted">Aggiungi esercizi per iniziare a registrare i progressi.</p>';
+ $('history').innerHTML=days.slice(-7).reverse().map(d=>`<div class="dayitem"><span>${fmtDate(d)}</span><b>${data.exercises.reduce((a,e)=>a+completed(d,e),0).toLocaleString('it-IT')} rip.</b></div>`).join('')||'<p class="muted">Nessun allenamento registrato.</p>';
+ drawChart();
+}
+function drawChart(){let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let vals=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toISOString().slice(0,10);vals.push(data.exercises.reduce((a,e)=>a+completed(k,e),0))}
+ let max=Math.max(10,...vals),pad=28,bw=48,gap=(w-2*pad-7*bw)/6;ctx.strokeStyle='#334155';ctx.fillStyle='#9aa8bd';ctx.font='16px sans-serif';vals.forEach((v,i)=>{let x=pad+i*(bw+gap),bh=(h-65)*v/max;ctx.fillStyle='#9be15d';ctx.fillRect(x,h-35-bh,bw,bh);ctx.fillStyle='#9aa8bd';ctx.fillText(['D','L','M','M','G','V','S'][i],x+15,h-10);ctx.fillText(String(v),x+8,h-43-bh)})}
+function renderSettings(){
+ $('calendarMode').value=data.calendar.mode;$('anchorDate').value=data.calendar.anchor;$('cyclePattern').value=data.calendar.pattern.join(',');
+ $('timeM').value=data.calendar.times.M;$('timeP').value=data.calendar.times.P;$('timeN').value=data.calendar.times.N;$('timeR').value=data.calendar.times.R;
+ $('cycleSettings').style.display=data.calendar.mode==='cycle'?'block':'none';
+ $('exerciseSettings').innerHTML=data.exercises.map(e=>`<div class="exercise-config"><div class="ex-top"><b>${esc(e.name)}</b><button class="btn secondary small" data-edit="${e.id}">Modifica</button></div><p class="muted">${e.sets} serie · ${repsFor(e).reduce((a,b)=>a+b,0)} ripetizioni al giorno</p><button class="btn secondary small" data-delete="${e.id}">Elimina</button></div>`).join('')||'<div class="empty">Nessun esercizio configurato.</div>';
+ $('exerciseSettings').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openExercise(b.dataset.edit));
+ $('exerciseSettings').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare questo esercizio? Lo storico già registrato rimane nel backup ma non sarà più incluso nei totali visibili.')){data.exercises=data.exercises.filter(e=>e.id!==b.dataset.delete);save()}});
+ $('overrides').innerHTML=Object.entries(data.calendar.overrides).sort().map(([d,s])=>`<div class="dayitem"><span>${fmtDate(d)} · ${shiftName(s)}</span><button class="btn secondary small" data-override="${d}">Rimuovi</button></div>`).join('');
+ $('overrides').querySelectorAll('[data-override]').forEach(b=>b.onclick=()=>{delete data.calendar.overrides[b.dataset.override];save()});
+}
+function render(){renderHome();renderStats();renderSettings()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='stats')renderStats()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+let editing=null;
+function openExercise(id){editing=id||null;let e=data.exercises.find(x=>x.id===id);$('dialogTitle').textContent=e?'Modifica esercizio':'Nuovo esercizio';$('exName').value=e?.name||'';$('exSets').value=e?.sets||5;$('exTarget').value=e?.target||100;$('exMode').value=e?.mode||'fixed';$('exCustom').value=e?.custom?.join(', ')||'';$('exerciseDialog').showModal()}
+$('addExercise').onclick=()=>openExercise();$('cancelExercise').onclick=()=>$('exerciseDialog').close();
+$('saveExercise').onclick=()=>{let name=$('exName').value.trim(),sets=Math.max(1,+$('exSets').value),target=Math.max(1,+$('exTarget').value),mode=$('exMode').value,custom=$('exCustom').value.split(',').map(x=>+x.trim()).filter(x=>x>0);if(!name){alert('Inserisci il nome dell’esercizio.');return}if(mode==='custom'&&custom.length!==sets){alert('Inserisci una quantità per ogni serie.');return}let e={id:editing||crypto.randomUUID(),name,sets,target,mode,custom:mode==='custom'?custom:[]};if(editing)data.exercises=data.exercises.map(x=>x.id===editing?e:x);else data.exercises.push(e);$('exerciseDialog').close();save()};
+$('calendarMode').onchange=e=>{$('cycleSettings').style.display=e.target.value==='cycle'?'block':'none'};
+$('saveCalendar').onclick=()=>{data.calendar.mode=$('calendarMode').value;data.calendar.anchor=$('anchorDate').value||today();data.calendar.pattern=$('cyclePattern').value.toUpperCase().split(',').map(x=>x.trim()).filter(x=>['M','P','N','R'].includes(x));if(!data.calendar.pattern.length)data.calendar.pattern=['M','P','N','R'];data.calendar.times={M:$('timeM').value,P:$('timeP').value,N:$('timeN').value,R:$('timeR').value};save();alert('Calendario salvato.')};
+$('saveOverride').onclick=()=>{let d=$('overrideDate').value;if(!d){alert('Seleziona una data.');return}data.calendar.overrides[d]=$('overrideShift').value;save()};
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('Questo browser non supporta le notifiche.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notifiche abilitate. Il promemoria viene controllato mentre l’app è aperta.':'Permesso notifiche non concesso.')};
+let lastReminder='';
+function checkReminder(){if(!('Notification'in window)||Notification.permission!=='granted')return;let d=today(),s=shiftFor(d),t=data.calendar.times[s];if(s==='R'||!t)return;let now=new Date(),key=d+' '+t;if(now.getHours()===+t.slice(0,2)&&now.getMinutes()===+t.slice(3)&&lastReminder!==key){lastReminder=key;new Notification('È ora di allenarsi 💪',{body:'Apri Workout Tracker e completa le serie di oggi.'})}}
+setInterval(checkReminder,30000);
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='workout-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj.exercises||!obj.days||!obj.calendar)throw Error();data=obj;save();alert('Backup importato.')}catch{alert('File di backup non valido.')}};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "Workout Tracker",
+  "short_name": "Workout",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090e1b",
+  "theme_color": "#0b1020",
+  "description": "Tracker personale per allenamenti, serie e progressi.",
+  "icons": [
+    {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"}
+  ]
+}
