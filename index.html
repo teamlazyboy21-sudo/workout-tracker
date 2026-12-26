@@ -3,194 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#070a13">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Workout">
+<meta name="apple-mobile-web-app-title" content="Hunter Log">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Workout Tracker</title>
+<title>Hunter Log — Daily Quest</title>
 <style>
-:root{color-scheme:dark;--bg:#090e1b;--panel:#121a2b;--panel2:#1a2539;--line:#29364d;--txt:#f4f7fb;--muted:#9aa8bd;--accent:#9be15d;--accent2:#72c83b;--red:#ff7272}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17233a 0,#090e1b 55%);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-header{padding:22px 18px 12px;max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:13px;letter-spacing:2px;color:var(--muted);font-weight:800}.brand b{color:var(--accent)}
-main{max-width:760px;margin:auto;padding:8px 16px 100px}.hero{padding:18px 2px 20px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:32px;margin:7px 0}.sub{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:linear-gradient(145deg,#172238,#101827);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}.stat strong{font-size:27px;display:block;margin-bottom:3px}.stat span,.muted{color:var(--muted);font-size:12px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--accent);color:#14200c;font-weight:800;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}.btn.small{padding:8px 10px;font-size:12px}
-.progress{height:8px;background:#28344a;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--accent);border-radius:20px;width:0}
-.exercise{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}.ex-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.ex-title{font-weight:800;font-size:16px}.pill{font-size:11px;color:var(--accent);background:#263b2b;padding:5px 8px;border-radius:20px}
-.setrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #263247;margin-top:8px}.setrow label{display:flex;align-items:center;gap:10px}.setrow input[type=checkbox]{width:21px;height:21px;accent-color:var(--accent)}.setrow.done .setname{text-decoration:line-through;color:var(--muted)}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0d1423f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
-nav button{flex:1;max-width:180px;background:none;border:0;color:var(--muted);font-size:11px;padding:7px 2px;cursor:pointer}nav button.active{color:var(--accent)}nav b{display:block;font-size:18px;margin-bottom:3px}
+:root{color-scheme:dark;--bg:#000000;--panel:#090909;--panel2:#111111;--line:#292929;--txt:#ffffff;--muted:#a3a3a3;--cyan:#d7d7d7;--blue:#8e8e8e;--violet:#bdbdbd;--gold:#ffffff;--green:#d9d9d9;--red:#ff7189}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:#000;color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{max-width:760px;margin:auto;padding:20px 18px 10px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:2.6px;color:#b4c5dc;font-weight:900}.brand b{color:var(--cyan)}main{max-width:760px;margin:auto;padding:8px 16px calc(105px + env(safe-area-inset-bottom))}
+.hero{padding:18px 2px 18px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:31px;line-height:1.12;margin:9px 0}.sub{color:var(--muted);margin:0;line-height:1.5}
+.panel{background:linear-gradient(145deg,#101010,#050505);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff0b;position:relative;overflow:hidden}
+.player{border-color:#3a6388;background:linear-gradient(135deg,#171717,#080808 60%,#111111)}.player:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #d7d7d730;border-radius:50%;right:-65px;top:-75px;box-shadow:0 0 0 18px #d7d7d708,0 0 0 38px #d7d7d706;pointer-events:none}
+.player-top{display:flex;align-items:center;gap:13px}.avatar{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#224c72,#171e3c);border:1px solid #5ccfff80;color:var(--cyan);font-size:27px;box-shadow:0 0 22px #d7d7d720}.player-name{font-weight:900;font-size:18px}.rank{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.6px;margin-top:4px}.level{margin-left:auto;text-align:right}.level strong{font-size:27px;color:var(--cyan);display:block}.level span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.xp-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:17px}.bar{height:9px;border-radius:20px;background:#25344b;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 12px #d7d7d780;border-radius:20px;transition:width .25s}
+.statsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#111111}.stat strong{font-size:25px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.tag{font-size:10px;letter-spacing:1px;color:var(--cyan);font-weight:900}
+.btn{border:1px solid #6be4ff55;border-radius:11px;padding:10px 13px;background:linear-gradient(135deg,#214b6c,#18324c);color:#eafaff;font-weight:800;cursor:pointer}.btn.secondary{background:#172237;border-color:var(--line);color:var(--txt)}.btn.danger{border-color:#713849;background:#301c2b;color:#ffb1c0}.btn.small{padding:8px 10px;font-size:12px}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:14px}.progress{height:11px;background:#27354a;border-radius:20px;overflow:hidden;margin:8px 0 3px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:20px;box-shadow:0 0 14px #d7d7d760}
+.exercise{background:linear-gradient(140deg,#121e31,#0e1625);border:1px solid #2b3c58;border-radius:15px;padding:14px;margin-bottom:10px}.ex-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.ex-title{font-weight:850;font-size:16px}.pill{font-size:10px;color:var(--cyan);background:#173449;padding:5px 8px;border:1px solid #315c75;border-radius:20px;white-space:nowrap}
+.setrow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid #26354b;margin-top:8px}.setrow label{display:flex;align-items:center;gap:10px}.setrow input[type=checkbox]{width:21px;height:21px;accent-color:var(--cyan)}.setrow.done .setname{text-decoration:line-through;color:#71849d}
+.questhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}.questicon{color:var(--gold);font-size:18px}.muted{color:var(--muted);font-size:12px}.empty{text-align:center;color:var(--muted);padding:28px 12px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#050505f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:180px;background:none;border:0;color:var(--muted);font-size:11px;padding:7px 2px;cursor:pointer}nav button.active{color:var(--cyan)}nav b{display:block;font-size:19px;margin-bottom:3px}
 .page{display:none}.page.active{display:block}
-input,select{background:#0b1220;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;font:inherit;margin:5px 0 12px}
-label.field{display:block;color:var(--muted);font-size:12px;margin-top:8px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.exercise-config{padding:12px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--panel)}
-.empty{text-align:center;color:var(--muted);padding:30px 12px}
-.dayitem{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
-.note{background:#202b3e;border-left:3px solid var(--accent);padding:12px;border-radius:9px;color:#cbd5e1;font-size:12px;line-height:1.5}
-canvas{width:100%;height:180px;background:#0e1727;border-radius:12px}
-dialog{background:#111a2b;color:var(--txt);border:1px solid var(--line);border-radius:18px;width:min(92vw,480px);padding:20px}dialog::backdrop{background:#000a}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
+input,select{background:#050505;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;font:inherit;margin:5px 0 12px}label.field{display:block;color:var(--muted);font-size:12px;margin-top:8px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exercise-config{padding:13px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:#111b2c}.dayitem{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.note{background:#14263a;border:1px solid #2d5771;padding:12px;border-radius:11px;color:#c7e9f8;font-size:12px;line-height:1.5}
+canvas{width:100%;height:180px;background:#0b1422;border-radius:12px}dialog{background:#111111;color:var(--txt);border:1px solid #3b5b7a;border-radius:18px;width:min(92vw,480px);padding:20px}dialog::backdrop{background:#000b}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
+.toast{position:fixed;z-index:20;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));max-width:520px;margin:auto;padding:14px 16px;border:1px solid #5bdcff80;border-radius:14px;background:linear-gradient(120deg,#142c42,#191831);box-shadow:0 10px 35px #0009;display:none}.toast.show{display:block;animation:pop .25s ease-out}.toast strong{display:block;color:var(--cyan);margin-bottom:4px}.toast span{font-size:12px;color:#d4e5f7}@keyframes pop{from{transform:translateY(-12px);opacity:0}to{transform:translateY(0);opacity:1}}
 @media(min-width:600px){main{padding-left:22px;padding-right:22px}.hero h1{font-size:38px}}
 </style>
 </head>
 <body>
-<header><div class="brand">WORKOUT <b>TRACKER</b></div><button class="btn secondary small" id="notifyBtn">🔔 Notifiche</button></header>
+<div id="toast" class="toast"><strong id="toastTitle">QUEST COMPLETATA</strong><span id="toastText"></span></div>
+<header><div class="brand">HUNTER <b>LOG</b> // TRAINING SYSTEM</div><button class="btn secondary small" id="notifyBtn">◈ Avvisi</button></header>
 <main>
 <section id="home" class="page active">
- <div class="hero"><div class="eyebrow" id="todayLabel">IL TUO ALLENAMENTO</div><h1>Costanza. Un giorno alla volta.</h1><p class="sub" id="todayDate"></p></div>
- <div class="grid">
-  <div class="stat"><strong id="todayDone">0</strong><span>Ripetizioni oggi</span></div>
-  <div class="stat"><strong id="todayPercent">0%</strong><span>Completamento</span></div>
+ <div class="hero"><div class="eyebrow">SISTEMA // OBIETTIVO QUOTIDIANO</div><h1>Oggi da fare.</h1><p class="sub" id="todayDate"></p></div>
+ <div class="panel player">
+  <div class="player-top"><div class="avatar">⚔</div><div><div class="player-name">Cacciatore</div><div class="rank" id="rankName">LIVELLO IN VALUTAZIONE</div></div><div class="level"><strong id="playerLevel">LV. 1</strong><span>ESPERIENZA</span></div></div>
+  <div class="xp-head"><span>ESPERIENZA TOTALE</span><span id="xpText">0 / 500 XP</span></div><div class="bar"><i id="xpBar"></i></div>
  </div>
- <div class="card"><div class="ex-top"><div><div class="muted">PROSSIMO PROMEMORIA</div><strong id="reminderTime" style="font-size:25px">—</strong></div><span class="pill" id="shiftPill">Riposo</span></div><p class="muted" id="reminderDesc">Imposta il tuo calendario e l'orario.</p></div>
- <div class="sectionhead"><h2>Allenamento di oggi</h2><button class="btn small secondary" onclick="showPage('setup')">Gestisci</button></div>
- <div id="todayExercises"></div>
- <div class="note">Spunta ogni serie quando l'hai completata. I totali vengono registrati giorno per giorno su questo dispositivo.</div>
+ <div class="statsgrid">
+  <div class="stat"><strong id="todayDone">0</strong><span>RIPETIZIONI COMPLETATE</span></div>
+  <div class="stat"><strong id="todayPercent">0%</strong><span>PROGRESSO MISSIONE</span></div>
+  <div class="stat"><strong id="streakHome">0 🔥</strong><span>GIORNI IN FILA</span></div>
+  <div class="stat"><strong id="todayRemaining">0</strong><span>RIPETIZIONI RIMANENTI</span></div>
+ </div>
+ <div class="sectionhead"><h2>Missione di oggi</h2><span class="tag" id="questStatus">IN ATTESA</span></div>
+ <div class="panel"><div class="questhead"><span class="questicon">✦</span><b>OBIETTIVI GIORNALIERI</b></div><div class="progress-meta"><span>Completamento complessivo</span><b id="progressLabel">0%</b></div><div class="progress"><i id="dayBar"></i></div><div id="todayExercises"></div></div>
+ <div class="note">Completa tutte le serie per terminare la missione giornaliera. Ogni ripetizione vale 1 XP. Mantieni la costanza: ogni giorno completato aumenta la tua serie.</div>
 </section>
 <section id="stats" class="page">
- <div class="hero"><div class="eyebrow">IL TUO PERCORSO</div><h1>Progressi</h1><p class="sub">Ogni ripetizione conta.</p></div>
- <div class="grid">
-  <div class="stat"><strong id="allReps">0</strong><span>Ripetizioni totali</span></div>
-  <div class="stat"><strong id="allWorkouts">0</strong><span>Giornate allenate</span></div>
-  <div class="stat"><strong id="streak">0</strong><span>Giorni consecutivi</span></div>
-  <div class="stat"><strong id="exerciseCount">0</strong><span>Esercizi attivi</span></div>
+ <div class="hero"><div class="eyebrow">SISTEMA // ARCHIVIO</div><h1>Registro cacciatore</h1><p class="sub">Il tuo percorso, misurato in esperienza e costanza.</p></div>
+ <div class="statsgrid">
+  <div class="stat"><strong id="allReps">0</strong><span>XP / RIPETIZIONI TOTALI</span></div>
+  <div class="stat"><strong id="allWorkouts">0</strong><span>MISSIONI COMPLETATE</span></div>
+  <div class="stat"><strong id="streak">0</strong><span>SERIE ATTUALE (GIORNI)</span></div>
+  <div class="stat"><strong id="bestStreak">0</strong><span>MIGLIOR SERIE</span></div>
  </div>
- <div class="sectionhead"><h2>Totale per esercizio</h2></div><div class="card" id="exerciseTotals"></div>
- <div class="sectionhead"><h2>Ultimi 7 giorni</h2></div><div class="card"><canvas id="chart" width="640" height="240"></canvas></div>
- <div class="sectionhead"><h2>Storico recente</h2></div><div class="card" id="history"></div>
+ <div class="sectionhead"><h2>Totale per esercizio</h2></div><div class="panel" id="exerciseTotals"></div>
+ <div class="sectionhead"><h2>Ultimi 7 giorni</h2></div><div class="panel"><canvas id="chart" width="640" height="240"></canvas></div>
+ <div class="sectionhead"><h2>Storico missioni</h2></div><div class="panel" id="history"></div>
 </section>
 <section id="setup" class="page">
- <div class="hero"><div class="eyebrow">PERSONALIZZA</div><h1>Impostazioni</h1><p class="sub">Esercizi, turni e promemoria.</p></div>
- <div class="sectionhead"><h2>I tuoi esercizi</h2><button class="btn small" id="addExercise">+ Aggiungi</button></div>
- <div id="exerciseSettings"></div>
- <div class="sectionhead"><h2>Calendario turni</h2></div>
- <div class="card">
-  <label class="field">Modalità calendario</label><select id="calendarMode"><option value="cycle">Ciclo automatico</option><option value="manual">Manuale giorno per giorno</option></select>
-  <div id="cycleSettings">
-   <label class="field">Data di riferimento del ciclo (giorno 1 = mattina)</label><input type="date" id="anchorDate">
-   <label class="field">Sequenza del ciclo</label><input id="cyclePattern" value="M,P,N,R" placeholder="M,P,N,R">
-   <p class="muted">Usa M = mattina, P = pomeriggio, N = notte, R = riposo. Puoi cambiare la sequenza.</p>
-  </div>
-  <label class="field">Orario allenamento - mattina</label><input type="time" id="timeM" value="17:30">
-  <label class="field">Orario allenamento - pomeriggio</label><input type="time" id="timeP" value="09:00">
-  <label class="field">Orario allenamento - notte</label><input type="time" id="timeN" value="16:00">
-  <label class="field">Orario allenamento - riposo</label><input type="time" id="timeR" value="11:00">
-  <button class="btn" id="saveCalendar">Salva calendario</button>
- </div>
- <div class="sectionhead"><h2>Eccezioni manuali</h2></div>
- <div class="card">
-  <p class="muted">Puoi sovrascrivere il turno automatico per una data specifica.</p>
-  <label class="field">Data</label><input type="date" id="overrideDate">
-  <label class="field">Turno</label><select id="overrideShift"><option value="M">Mattina</option><option value="P">Pomeriggio</option><option value="N">Notte</option><option value="R">Riposo</option></select>
-  <button class="btn secondary" id="saveOverride">Aggiungi eccezione</button><div id="overrides"></div>
- </div>
+ <div class="hero"><div class="eyebrow">SISTEMA // PROGRAMMI E CONFIGURAZIONE</div><h1>Impostazioni</h1><p class="sub">Scegli un percorso annuale e adattalo al tuo livello.</p></div>
+ <div class="sectionhead"><h2>Piani di allenamento</h2><span class="tag">52 SETTIMANE</span></div>
+ <div class="panel"><p class="muted">Scegli un percorso. Gli obiettivi sono progressivi, con settimane di scarico e possibilità di modificare gli esercizi. Puoi cambiare piano in qualsiasi momento.</p><div id="planChoices"></div><div id="activePlanInfo" class="note" style="margin-top:12px">Nessun piano selezionato.</div></div>
+ <div class="sectionhead"><h2>I tuoi esercizi</h2><button class="btn small" id="addExercise">+ Aggiungi</button></div><div id="exerciseSettings"></div>
  <div class="sectionhead"><h2>Dati e backup</h2></div>
- <div class="card">
-  <p class="muted">I dati sono salvati localmente nel browser. Esporta periodicamente un backup JSON per non perderli.</p>
-  <div class="actions"><button class="btn secondary" id="exportData">Esporta backup</button><button class="btn secondary" id="importData">Importa backup</button></div>
-  <input type="file" id="importFile" accept="application/json" hidden>
- </div>
+ <div class="panel"><p class="muted">I progressi restano salvati localmente su questo iPhone. Esporta periodicamente un backup per proteggerli.</p><div class="actions"><button class="btn secondary" id="exportData">Esporta backup</button><button class="btn secondary" id="importData">Importa backup</button></div><input type="file" id="importFile" accept="application/json" hidden></div>
+ <div class="sectionhead"><h2>Avvisi di costanza</h2></div><div class="panel"><p class="muted">L'app mostra un avviso quando completi tutti gli obiettivi del giorno: giorno 2, giorno 7, giorno 30, giorno 50 e così via. Le notifiche di sistema richiedono il permesso e funzionano quando iOS consente all'app web di inviarle; il messaggio interno all'app resta sempre disponibile.</p><button class="btn secondary" id="notifySettings">Attiva notifiche</button></div>
 </section>
 </main>
-<nav>
- <button class="active" data-page="home"><b>⌂</b>Oggi</button>
- <button data-page="stats"><b>▥</b>Statistiche</button>
- <button data-page="setup"><b>⚙</b>Impostazioni</button>
-</nav>
+<nav><button class="active" data-page="home"><b>⌂</b>MISSIONE</button><button data-page="stats"><b>▤</b>STATISTICHE</button><button data-page="setup"><b>⚙</b>SISTEMA</button></nav>
 <dialog id="exerciseDialog">
- <h2 id="dialogTitle">Nuovo esercizio</h2>
- <label class="field">Nome esercizio</label><input id="exName" placeholder="Es. Flessioni">
+ <h2 id="dialogTitle">Nuova missione</h2><label class="field">Nome esercizio</label><input id="exName" placeholder="Es. Flessioni">
  <div class="formgrid"><div><label class="field">Serie</label><input id="exSets" type="number" min="1" value="5"></div><div><label class="field">Totale giornaliero</label><input id="exTarget" type="number" min="1" value="100"></div></div>
  <label class="field">Modalità ripetizioni</label><select id="exMode"><option value="fixed">Serie uguali (totale diviso serie)</option><option value="custom">Ripetizioni personalizzate per serie</option></select>
  <label class="field">Ripetizioni per serie (se personalizzate, separate da virgola)</label><input id="exCustom" placeholder="20, 20, 20, 20, 20">
- <div class="actions"><button class="btn secondary" id="cancelExercise">Annulla</button><button class="btn" id="saveExercise">Salva esercizio</button></div>
+ <div class="actions"><button class="btn secondary" id="cancelExercise">Annulla</button><button class="btn" id="saveExercise">Salva obiettivo</button></div>
 </dialog>
 <script>
 const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
-const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
-const defaultData={exercises:[],days:{},calendar:{mode:'cycle',anchor:today(),pattern:['M','P','N','R'],times:{M:'17:30',P:'09:00',N:'16:00',R:'11:00'},overrides:{}}};
-let data;
-try{data=JSON.parse(localStorage.getItem('wt-data'))||defaultData}catch{data=defaultData}
+const localDate=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const today=()=>localDate();
+const dateObj=k=>new Date(k+'T12:00:00');
+const fmtDate=d=>dateObj(d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+const defaults={exercises:[],days:{},calendar:{mode:'cycle',anchor:today(),pattern:['M','P','N','R'],times:{M:'17:30',P:'09:00',N:'16:00',R:'11:00'},overrides:{}},celebrated:{}};
+let data;try{data=JSON.parse(localStorage.getItem('wt-data'))||defaults}catch{data=defaults}
+data.exercises=data.exercises||[];data.days=data.days||{};data.celebrated=data.celebrated||{};
 function save(){localStorage.setItem('wt-data',JSON.stringify(data));render()}
-function shiftFor(date){
- const c=data.calendar;
- if(c.overrides[date])return c.overrides[date];
- if(c.mode==='manual')return 'R';
- const a=new Date(c.anchor+'T12:00:00'),b=new Date(date+'T12:00:00');
- const diff=Math.round((b-a)/86400000),p=c.pattern.length||4;
- return c.pattern[((diff%p)+p)%p]||'R';
-}
-function shiftName(s){return ({M:'Mattina',P:'Pomeriggio',N:'Notte',R:'Riposo'})[s]||'Riposo'}
-function dayRecord(date){if(!data.days[date])data.days[date]={sets:{}};return data.days[date]}
 function repsFor(ex){if(ex.mode==='custom'&&ex.custom?.length)return ex.custom;let n=Math.floor(ex.target/ex.sets),r=ex.target%ex.sets;return Array.from({length:ex.sets},(_,i)=>n+(i<r?1:0))}
-function completed(date,ex){let arr=dayRecord(date).sets[ex.id]||[];return arr.reduce((s,v,i)=>s+(v?repsFor(ex)[i]||0:0),0)}
+function checksFor(date,ex){return data.days[date]?.sets?.[ex.id]||[]}
+function completed(date,ex){let arr=checksFor(date,ex),reps=repsFor(ex);return arr.reduce((s,v,i)=>s+(v?reps[i]||0:0),0)}
+function dayTotals(date){let target=0,done=0;data.exercises.forEach(ex=>{target+=repsFor(ex).reduce((a,b)=>a+b,0);done+=completed(date,ex)});return {target,done,full:target>0&&done>=target}}
+function dateShift(k,n){let d=dateObj(k);d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function streakAt(k){let n=0,cur=k;while(n<2000&&dayTotals(cur).full){n++;cur=dateShift(cur,-1)}return n}
+function bestStreak(){let keys=Object.keys(data.days).sort(),best=0,run=0,prev=null;keys.forEach(k=>{if(dayTotals(k).full){run=prev&&dateShift(prev,1)===k?run+1:1;best=Math.max(best,run)}else run=0;prev=k});return best}
+function rankFor(level){if(level>=50)return 'GRADO S · ÉLITE';if(level>=35)return 'GRADO A · VETERANO';if(level>=20)return 'GRADO B · ESPERTO';if(level>=10)return 'GRADO C · RISVEGLIATO';if(level>=5)return 'GRADO D · APPRENDISTA';return 'LIVELLO IN VALUTAZIONE'}
+function xpInfo(){let xp=0;Object.keys(data.days).forEach(d=>data.exercises.forEach(ex=>xp+=completed(d,ex)));let level=Math.floor(xp/500)+1,into=xp%500;return {xp,level,into}}
+function notifyCompletion(streak){let title=streak>=50&&streak%50===0?'TRAGUARDO SBL0CCATO':'MISSIONE COMPLETATA';let msg=streak>=50&&streak%50===0?`${streak} giorni consecutivi. Sei diventato una leggenda.`:`Continua così: giorno ${streak} di fila!`;showToast(title,msg);if('Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body:msg,tag:'streak-'+today()})}catch(e){}}}
+let toastTimer;function showToast(t,m){$('toastTitle').textContent=t;$('toastText').textContent=m;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),6500)}
+function checkNewCompletion(){let d=today(),full=dayTotals(d).full;if(full&&!data.celebrated[d]){data.celebrated[d]=true;localStorage.setItem('wt-data',JSON.stringify(data));notifyCompletion(streakAt(d))}}
 function renderHome(){
- const d=today(),shift=shiftFor(d),time=data.calendar.times[shift]||'—';
- $('todayDate').textContent=fmtDate(d);
- $('shiftPill').textContent=shiftName(shift);
- $('reminderTime').textContent=shift==='R'?'Riposo':time;
- $('reminderDesc').textContent=shift==='R'?'Giornata di recupero':`Promemoria previsto per le ${time}`;
- let total=0,done=0,html='';
- if(!data.exercises.length)html='<div class="empty">Non hai ancora aggiunto esercizi.<br>Vai su Impostazioni per iniziare.</div>';
- data.exercises.forEach(ex=>{
-  const reps=repsFor(ex),checks=dayRecord(d).sets[ex.id]||[];
-  const exDone=completed(d,ex),exTarget=reps.reduce((a,b)=>a+b,0);total+=exTarget;done+=exDone;
-  html+=`<div class="exercise"><div class="ex-top"><div class="ex-title">${esc(ex.name)}</div><span class="pill">${exDone}/${exTarget}</span></div><div class="progress"><i style="width:${Math.min(100,exDone/exTarget*100)}%"></i></div>`;
-  reps.forEach((n,i)=>{html+=`<div class="setrow ${checks[i]?'done':''}"><label><input type="checkbox" data-ex="${ex.id}" data-set="${i}" ${checks[i]?'checked':''}><span class="setname">Serie ${i+1}</span></label><span class="muted">${n} ripetizioni</span></div>`});
-  html+='</div>';
+ let d=today(),tot=dayTotals(d),pct=tot.target?Math.round(tot.done/tot.target*100):0,st=streakAt(d),xp=xpInfo();
+ $('todayDate').textContent=fmtDate(d);$('todayDone').textContent=tot.done.toLocaleString('it-IT');$('todayPercent').textContent=pct+'%';$('streakHome').textContent=st+' 🔥';$('todayRemaining').textContent=Math.max(0,tot.target-tot.done).toLocaleString('it-IT');
+ $('progressLabel').textContent=pct+'%';$('dayBar').style.width=Math.min(100,pct)+'%';$('questStatus').textContent=tot.full?'COMPLETATA':tot.target?'IN CORSO':'NESSUN OBIETTIVO';
+ $('playerLevel').textContent='LV. '+xp.level;$('rankName').textContent=rankFor(xp.level);$('xpText').textContent=`${xp.into} / 500 XP`;$('xpBar').style.width=(xp.into/5)+'%';
+ let html='';if(!data.exercises.length)html='<div class="empty">Nessun obiettivo attivo.<br>Apri il Sistema e crea la tua prima missione.</div>';
+ data.exercises.forEach(ex=>{let reps=repsFor(ex),checks=checksFor(d,ex),exDone=completed(d,ex),exTarget=reps.reduce((a,b)=>a+b,0);html+=`<div class="exercise"><div class="ex-top"><div class="ex-title">${esc(ex.name)}</div><span class="pill">${exDone}/${exTarget}</span></div><div class="progress"><i style="width:${Math.min(100,exDone/Math.max(1,exTarget)*100)}%"></i></div>`;reps.forEach((n,i)=>{html+=`<div class="setrow ${checks[i]?'done':''}"><label><input type="checkbox" data-ex="${ex.id}" data-set="${i}" ${checks[i]?'checked':''}><span class="setname">Serie ${i+1}</span></label><span class="muted">${n} ripetizioni</span></div>`});html+='</div>'});
+ $('todayExercises').innerHTML=html;$('todayExercises').querySelectorAll('input[type=checkbox]').forEach(ch=>ch.addEventListener('change',e=>{let exid=e.target.dataset.ex,i=+e.target.dataset.set;if(!data.days[d])data.days[d]={sets:{}};let arr=data.days[d].sets[exid]||[];arr[i]=e.target.checked;data.days[d].sets[exid]=arr;localStorage.setItem('wt-data',JSON.stringify(data));let wasCelebrated=!!data.celebrated[d];render();if(!wasCelebrated)checkNewCompletion();}));
+}
+function renderStats(){let all=0,days=Object.keys(data.days).sort(),workouts=0,totals={};data.exercises.forEach(e=>totals[e.id]=0);days.forEach(d=>{let t=dayTotals(d);all+=t.done;if(t.full)workouts++;data.exercises.forEach(ex=>totals[ex.id]=(totals[ex.id]||0)+completed(d,ex))});$('allReps').textContent=all.toLocaleString('it-IT');$('allWorkouts').textContent=workouts;$('streak').textContent=streakAt(today());$('bestStreak').textContent=bestStreak();$('exerciseTotals').innerHTML=data.exercises.length?data.exercises.map(e=>`<div class="dayitem"><span>${esc(e.name)}</span><b>${(totals[e.id]||0).toLocaleString('it-IT')} XP</b></div>`).join(''):'<p class="muted">Aggiungi obiettivi per iniziare.</p>';$('history').innerHTML=days.filter(d=>dayTotals(d).done>0).slice(-10).reverse().map(d=>`<div class="dayitem"><span>${fmtDate(d)}</span><b>${dayTotals(d).done.toLocaleString('it-IT')} rip. ${dayTotals(d).full?'✓':''}</b></div>`).join('')||'<p class="muted">Nessuna missione registrata.</p>';drawChart()}
+function drawChart(){let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let vals=[];for(let i=6;i>=0;i--){let k=dateShift(today(),-i);vals.push(dayTotals(k).done)}let max=Math.max(10,...vals),pad=28,bw=48,gap=(w-2*pad-7*bw)/6;ctx.strokeStyle='#334155';ctx.fillStyle='#91a2bc';ctx.font='16px sans-serif';vals.forEach((v,i)=>{let x=pad+i*(bw+gap),bh=(h-65)*v/max;ctx.fillStyle='#d7d7d7';ctx.fillRect(x,h-35-bh,bw,bh);ctx.fillStyle='#91a2bc';ctx.fillText(['D','L','M','M','G','V','S'][i],x+15,h-10);ctx.fillText(String(v),x+8,h-43-bh)})}
+
+const PLAN_LIBRARY=[
+ {id:'marine',name:'MARINE TRAINING',subtitle:'Preparazione fisica ispirata ai test USMC',tone:'MILITARY',days:4,desc:'Forza a corpo libero, trazioni, core, corsa e condizionamento. Non è un programma ufficiale USMC né sostituisce un preparatore.',weeks:[
+  ['Push-up',3,8],['Squat a corpo libero',3,12],['Plank',3,20],['Camminata/corsa',1,15],['Burpees',2,5],['Pull-up o negative',3,3],['Affondi',3,8],['Corsa o camminata veloce',1,20]
+ ],progress:'Incremento graduale di volume e corsa; ogni 4ª settimana riduce il volume per recuperare.'},
+ {id:'everyday',name:'EVERYDAY ATHLETE',subtitle:'Da sedentario a persona sportiva in 12 mesi',tone:'FOUNDATION',days:3,desc:'Percorso equilibrato e accessibile: forza generale, mobilità, addome e fiato. Pensato per costruire costanza prima dell’intensità.',weeks:[
+  ['Push-up inclinati o classici',3,6],['Squat',3,10],['Glute bridge',3,12],['Dead bug',3,8],['Plank',3,15],['Camminata veloce',1,20],['Rematore con zaino',3,10],['Step-up',3,8]
+ ],progress:'Aumenti piccoli ogni settimana, esercizi più difficili quando la tecnica è stabile; scarico ogni 4ª settimana.'},
+ {id:'hunter',name:'HUNTER PROTOCOL',subtitle:'Il percorso ibrido: forza, agilità e resistenza',tone:'HYBRID',days:4,desc:'Il percorso più completo: calisthenics, circuiti, scatti, burpees, core e mobilità. Obiettivo: un fisico atletico e versatile.',weeks:[
+  ['Push-up',3,8],['Pull-up / negative',3,3],['Burpees',3,5],['Reverse lunge',3,8],['Hollow hold',3,15],['Mountain climber',3,20],['Corsa facile',1,15],['Bear crawl',3,10]
+ ],progress:'Progressione su ripetizioni, tempo sotto tensione e densità dei circuiti; test ogni 8 settimane e scarico ogni 4ª.'}
+];
+function planWeek(){let p=data.plan;if(!p?.start)return 1;let a=dateObj(p.start),b=dateObj(today());return Math.max(1,Math.min(52,Math.floor((b-a)/604800000)+1))}
+function planFactor(week){let factor=1+Math.min(0.9,(week-1)*0.035);if(week%4===0)factor*=0.75;return factor}
+function scaledPlanExercises(plan,week){
+ let factor=planFactor(week);
+ return plan.weeks.map((e,i)=>({name:e[0],sets:e[1],reps:Math.max(1,Math.round(e[2]*factor)),mode:'fixed'}));
+}
+function syncPlanProgression(){
+ if(!data.plan?.id)return;
+ const w=planWeek(),old=data.plan.appliedWeek||1;
+ if(w<=old)return;
+ const ratio=planFactor(w)/planFactor(old);
+ data.exercises=data.exercises.map(ex=>{
+   const base=ex.planBaseTarget||ex.target||1;
+   const target=Math.max(1,Math.round(base*planFactor(w)));
+   const sets=ex.sets||1;
+   return {...ex,target,planBaseTarget:base,planBaseSets:sets};
  });
- $('todayExercises').innerHTML=html;
- $('todayExercises').querySelectorAll('input[type=checkbox]').forEach(ch=>ch.addEventListener('change',e=>{
-  const exid=e.target.dataset.ex,i=+e.target.dataset.set,arr=dayRecord(d).sets[exid]||[];
-  arr[i]=e.target.checked;dayRecord(d).sets[exid]=arr;save();
- }));
- $('todayDone').textContent=done.toLocaleString('it-IT');$('todayPercent').textContent=(total?Math.round(done/total*100):0)+'%';
+ data.plan.appliedWeek=w;
+ localStorage.setItem('wt-data',JSON.stringify(data));
 }
-function renderStats(){
- let all=0,days=Object.keys(data.days).sort(),workouts=0,totals={};
- data.exercises.forEach(e=>totals[e.id]=0);
- days.forEach(d=>{let dayTotal=0;data.exercises.forEach(ex=>{let n=completed(d,ex);totals[ex.id]=(totals[ex.id]||0)+n;dayTotal+=n});all+=dayTotal;if(dayTotal>0)workouts++});
- $('allReps').textContent=all.toLocaleString('it-IT');$('allWorkouts').textContent=workouts;
- $('exerciseCount').textContent=data.exercises.length;
- let streak=0,dt=new Date();for(let i=0;i<366;i++){let key=dt.toISOString().slice(0,10),sum=data.exercises.reduce((a,e)=>a+completed(key,e),0);if(sum>0)streak++;else if(i>0)break;dt.setDate(dt.getDate()-1)}$('streak').textContent=streak;
- $('exerciseTotals').innerHTML=data.exercises.length?data.exercises.map(e=>`<div class="dayitem"><span>${esc(e.name)}</span><b>${(totals[e.id]||0).toLocaleString('it-IT')}</b></div>`).join(''):'<p class="muted">Aggiungi esercizi per iniziare a registrare i progressi.</p>';
- $('history').innerHTML=days.slice(-7).reverse().map(d=>`<div class="dayitem"><span>${fmtDate(d)}</span><b>${data.exercises.reduce((a,e)=>a+completed(d,e),0).toLocaleString('it-IT')} rip.</b></div>`).join('')||'<p class="muted">Nessun allenamento registrato.</p>';
- drawChart();
+function selectPlan(id){
+ const p=PLAN_LIBRARY.find(x=>x.id===id);if(!p)return;
+ if(!confirm('Attivare '+p.name+'? Potrai comunque modificare o rimuovere ogni esercizio.'))return;
+ const w=1;data.plan={id,start:today(),appliedWeek:1};data.exercises=scaledPlanExercises(p,w).map(e=>({...e,id:crypto.randomUUID(),target:e.sets*e.reps,planBaseTarget:e.sets*e.reps,custom:[]}));
+ save();showToast('PERCORSO ATTIVATO',p.name+' · Settimana 1. Modifica gli esercizi quando vuoi.');
 }
-function drawChart(){let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let vals=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toISOString().slice(0,10);vals.push(data.exercises.reduce((a,e)=>a+completed(k,e),0))}
- let max=Math.max(10,...vals),pad=28,bw=48,gap=(w-2*pad-7*bw)/6;ctx.strokeStyle='#334155';ctx.fillStyle='#9aa8bd';ctx.font='16px sans-serif';vals.forEach((v,i)=>{let x=pad+i*(bw+gap),bh=(h-65)*v/max;ctx.fillStyle='#9be15d';ctx.fillRect(x,h-35-bh,bw,bh);ctx.fillStyle='#9aa8bd';ctx.fillText(['D','L','M','M','G','V','S'][i],x+15,h-10);ctx.fillText(String(v),x+8,h-43-bh)})}
-function renderSettings(){
- $('calendarMode').value=data.calendar.mode;$('anchorDate').value=data.calendar.anchor;$('cyclePattern').value=data.calendar.pattern.join(',');
- $('timeM').value=data.calendar.times.M;$('timeP').value=data.calendar.times.P;$('timeN').value=data.calendar.times.N;$('timeR').value=data.calendar.times.R;
- $('cycleSettings').style.display=data.calendar.mode==='cycle'?'block':'none';
- $('exerciseSettings').innerHTML=data.exercises.map(e=>`<div class="exercise-config"><div class="ex-top"><b>${esc(e.name)}</b><button class="btn secondary small" data-edit="${e.id}">Modifica</button></div><p class="muted">${e.sets} serie · ${repsFor(e).reduce((a,b)=>a+b,0)} ripetizioni al giorno</p><button class="btn secondary small" data-delete="${e.id}">Elimina</button></div>`).join('')||'<div class="empty">Nessun esercizio configurato.</div>';
- $('exerciseSettings').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openExercise(b.dataset.edit));
- $('exerciseSettings').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare questo esercizio? Lo storico già registrato rimane nel backup ma non sarà più incluso nei totali visibili.')){data.exercises=data.exercises.filter(e=>e.id!==b.dataset.delete);save()}});
- $('overrides').innerHTML=Object.entries(data.calendar.overrides).sort().map(([d,s])=>`<div class="dayitem"><span>${fmtDate(d)} · ${shiftName(s)}</span><button class="btn secondary small" data-override="${d}">Rimuovi</button></div>`).join('');
- $('overrides').querySelectorAll('[data-override]').forEach(b=>b.onclick=()=>{delete data.calendar.overrides[b.dataset.override];save()});
+function renderPlans(){
+ const active=data.plan?.id;
+ $('planChoices').innerHTML=PLAN_LIBRARY.map(p=>`<div class="exercise-config"><div class="ex-top"><b>${p.name}</b><span class="pill">${p.days} GIORNI / SETT.</span></div><p class="muted">${p.subtitle}</p><p class="muted">${p.desc}</p><p class="muted"><b>Progressione:</b> ${p.progress}</p><button class="btn ${active===p.id?'':'secondary'} small" data-plan="${p.id}">${active===p.id?'Piano attivo':'Scegli questo piano'}</button></div>`).join('');
+ $('planChoices').querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>selectPlan(b.dataset.plan));
+ const p=PLAN_LIBRARY.find(x=>x.id===active);
+ $('activePlanInfo').textContent=p?`Piano attivo: ${p.name} · Settimana ${planWeek()} di 52. Puoi modificare liberamente gli esercizi nella sezione qui sotto.`:'Seleziona un piano per generare il tuo programma iniziale.';
 }
-function render(){renderHome();renderStats();renderSettings()}
+function renderSettings(){renderPlans();$('exerciseSettings').innerHTML=data.exercises.map(e=>`<div class="exercise-config"><div class="ex-top"><b>${esc(e.name)}</b><button class="btn secondary small" data-edit="${e.id}">Modifica</button></div><p class="muted">${e.sets} serie · ${repsFor(e).reduce((a,b)=>a+b,0)} ripetizioni al giorno</p><button class="btn danger small" data-delete="${e.id}">Elimina</button></div>`).join('')||'<div class="empty">Nessun obiettivo configurato.</div>';$('exerciseSettings').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openExercise(b.dataset.edit));$('exerciseSettings').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare questo esercizio? I dati storici già registrati resteranno nel backup.')){data.exercises=data.exercises.filter(e=>e.id!==b.dataset.delete);save()}})}
+function render(){syncPlanProgression();renderHome();renderStats();renderSettings()}
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='stats')renderStats()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-let editing=null;
-function openExercise(id){editing=id||null;let e=data.exercises.find(x=>x.id===id);$('dialogTitle').textContent=e?'Modifica esercizio':'Nuovo esercizio';$('exName').value=e?.name||'';$('exSets').value=e?.sets||5;$('exTarget').value=e?.target||100;$('exMode').value=e?.mode||'fixed';$('exCustom').value=e?.custom?.join(', ')||'';$('exerciseDialog').showModal()}
+let editing=null;function openExercise(id){editing=id||null;let e=data.exercises.find(x=>x.id===id);$('dialogTitle').textContent=e?'Modifica obiettivo':'Nuova missione';$('exName').value=e?.name||'';$('exSets').value=e?.sets||5;$('exTarget').value=e?.target||100;$('exMode').value=e?.mode||'fixed';$('exCustom').value=e?.custom?.join(', ')||'';$('exerciseDialog').showModal()}
 $('addExercise').onclick=()=>openExercise();$('cancelExercise').onclick=()=>$('exerciseDialog').close();
-$('saveExercise').onclick=()=>{let name=$('exName').value.trim(),sets=Math.max(1,+$('exSets').value),target=Math.max(1,+$('exTarget').value),mode=$('exMode').value,custom=$('exCustom').value.split(',').map(x=>+x.trim()).filter(x=>x>0);if(!name){alert('Inserisci il nome dell’esercizio.');return}if(mode==='custom'&&custom.length!==sets){alert('Inserisci una quantità per ogni serie.');return}let e={id:editing||crypto.randomUUID(),name,sets,target,mode,custom:mode==='custom'?custom:[]};if(editing)data.exercises=data.exercises.map(x=>x.id===editing?e:x);else data.exercises.push(e);$('exerciseDialog').close();save()};
-$('calendarMode').onchange=e=>{$('cycleSettings').style.display=e.target.value==='cycle'?'block':'none'};
-$('saveCalendar').onclick=()=>{data.calendar.mode=$('calendarMode').value;data.calendar.anchor=$('anchorDate').value||today();data.calendar.pattern=$('cyclePattern').value.toUpperCase().split(',').map(x=>x.trim()).filter(x=>['M','P','N','R'].includes(x));if(!data.calendar.pattern.length)data.calendar.pattern=['M','P','N','R'];data.calendar.times={M:$('timeM').value,P:$('timeP').value,N:$('timeN').value,R:$('timeR').value};save();alert('Calendario salvato.')};
-$('saveOverride').onclick=()=>{let d=$('overrideDate').value;if(!d){alert('Seleziona una data.');return}data.calendar.overrides[d]=$('overrideShift').value;save()};
-$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('Questo browser non supporta le notifiche.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notifiche abilitate. Il promemoria viene controllato mentre l’app è aperta.':'Permesso notifiche non concesso.')};
-let lastReminder='';
-function checkReminder(){if(!('Notification'in window)||Notification.permission!=='granted')return;let d=today(),s=shiftFor(d),t=data.calendar.times[s];if(s==='R'||!t)return;let now=new Date(),key=d+' '+t;if(now.getHours()===+t.slice(0,2)&&now.getMinutes()===+t.slice(3)&&lastReminder!==key){lastReminder=key;new Notification('È ora di allenarsi 💪',{body:'Apri Workout Tracker e completa le serie di oggi.'})}}
-setInterval(checkReminder,30000);
-$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='workout-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
-$('importData').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj.exercises||!obj.days||!obj.calendar)throw Error();data=obj;save();alert('Backup importato.')}catch{alert('File di backup non valido.')}};
+$('saveExercise').onclick=()=>{let name=$('exName').value.trim(),sets=Math.max(1,+$('exSets').value),target=Math.max(1,+$('exTarget').value),mode=$('exMode').value,custom=$('exCustom').value.split(',').map(x=>+x.trim()).filter(x=>x>0);if(!name){alert('Inserisci il nome dell’esercizio.');return}if(mode==='custom'&&custom.length!==sets){alert('Inserisci una quantità per ogni serie.');return}let previous=data.exercises.find(x=>x.id===editing);let e={id:editing||crypto.randomUUID(),name,sets,target,planBaseTarget:editing?target:undefined,mode,custom:mode==='custom'?custom:[]};if(editing)data.exercises=data.exercises.map(x=>x.id===editing?e:x);else data.exercises.push(e);$('exerciseDialog').close();save()};
+async function requestNotifications(){if(!('Notification'in window)){alert('Questo browser non supporta le notifiche. Gli avvisi appariranno comunque dentro l’app.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notifiche abilitate: riceverai gli avvisi di completamento quando il browser li consente.':'Permesso non concesso. Vedrai comunque gli avvisi all’interno dell’app.')}
+$('notifyBtn').onclick=requestNotifications;$('notifySettings').onclick=requestNotifications;
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hunter-log-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj.exercises||!obj.days)throw Error();obj.celebrated=obj.celebrated||{};data=obj;save();alert('Backup importato.')}catch{alert('File di backup non valido.')}};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
